@@ -1,0 +1,59 @@
+This is BibTeX, Version 0.99d (TeX Live 2023)
+Capacity: max_strings=200000, hash_size=200000, hash_prime=170003
+The top-level auxiliary file: proposal.aux
+The style file: apalike.bst
+A level-1 auxiliary file: untouch/xx-sampul-proposal.aux
+A level-1 auxiliary file: untouch/xx-sampuldalam-proposal.aux
+A level-1 auxiliary file: untouch/xx-persetujuan-proposal.aux
+A level-1 auxiliary file: a2-abstrak.aux
+A level-1 auxiliary file: a3-abstract.aux
+A level-1 auxiliary file: untouch/xx-daftar.aux
+A level-1 auxiliary file: b1-bab1.aux
+A level-1 auxiliary file: b2-bab2.aux
+A level-1 auxiliary file: b3-bab3.aux
+Database file #1: a7-pustaka.bib
+Warning--empty journal in adaptive_utilization_routing
+Warning--empty journal in utilization_based_te
+Warning--can't use both volume and number fields in packet_loss_detection
+You've used 52 entries,
+            1935 wiz_defined-function locations,
+            781 strings with 13491 characters,
+and the built_in function-call counts, 22576 in all, are:
+= -- 2196
+> -- 1078
+< -- 28
++ -- 379
+- -- 371
+* -- 2034
+:= -- 3940
+add.period$ -- 161
+call.type$ -- 52
+change.case$ -- 442
+chr.to.int$ -- 52
+cite$ -- 55
+duplicate$ -- 786
+empty$ -- 1477
+format.name$ -- 442
+if$ -- 4350
+int.to.chr$ -- 1
+int.to.str$ -- 0
+missing$ -- 51
+newline$ -- 263
+num.names$ -- 158
+pop$ -- 358
+preamble$ -- 1
+purify$ -- 441
+quote$ -- 0
+skip$ -- 606
+stack$ -- 0
+substring$ -- 1565
+swap$ -- 103
+text.length$ -- 8
+text.prefix$ -- 0
+top$ -- 0
+type$ -- 312
+warning$ -- 3
+while$ -- 184
+width$ -- 0
+write$ -- 679
+(There were 3 warnings)

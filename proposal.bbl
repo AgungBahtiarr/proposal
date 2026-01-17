@@ -1,0 +1,312 @@
+\begin{thebibliography}{}
+
+\bibitem[Agrell et~al., 2016]{ber_per_optical}
+Agrell, E., Karlsson, M., Chraplyvy, A.~R., Richardson, D.~J., Krummrich,
+  P.~M., Winzer, P., Roberts, K., Fischer, J.~K., Savory, S.~J., Eggleton,
+  B.~J., Secondini, M., Kschischang, F.~R., Lord, A., Prat, J., Tomkos, I.,
+  Bowers, J.~E., Srinivasan, S., Brandt-Pearce, M., and Gisin, N. (2016).
+\newblock Roadmap of optical communications.
+\newblock {\em Journal of Optics}, 18(6):063002.
+
+\bibitem[Ahmad, 2020]{ahmad2020intervlan}
+Ahmad, I. (2020).
+\newblock Design and implementation of network security using
+  inter-vlan-routing and dhcp.
+\newblock {\em SSRN Electronic Journal}.
+
+\bibitem[Akyildiz et~al., 2016]{sdn_multiconstraint_routing}
+Akyildiz, I.~F., Lee, A., Wang, P., Luo, M., and Chou, W. (2016).
+\newblock Research challenges for traffic engineering in software defined
+  networks.
+\newblock {\em IEEE Network}, 30(3):52--58.
+
+\bibitem[Alhachem et~al., 2025]{alhachem2025}
+Alhachem, C., Kellil, M., and Bouabdallah, A. (2025).
+\newblock Complex communication networks management with distributed ai:
+  Challenges and open issues.
+\newblock In Hacène, F., Selma, B., and Éric, R., editors, {\em Machine
+  Learning for Networking}, volume 15540 of {\em Lecture Notes in Computer
+  Science}, pages 32--54, Cham. Springer Nature Switzerland.
+
+\bibitem[Almasan et~al., 2022]{almasan2022}
+Almasan, P., Suárez-Varela, J., Rusek, K., Barlet-Ros, P., and
+  Cabellos-Aparicio, A. (2022).
+\newblock Deep reinforcement learning meets graph neural networks: Exploring a
+  routing optimization use case.
+\newblock {\em Computer Communications}, 196:184--194.
+
+\bibitem[Basikolo and Basikolo, 2023]{basikolo2023}
+Basikolo, E. and Basikolo, T. (2023).
+\newblock Towards zero downtime: Using machine learning to predict network
+  failure in 5g and beyond.
+\newblock {\em ITU Journal on Future and Evolving Technologies}, 4(3):434--446.
+
+\bibitem[Bose, 2024]{bose2024}
+Bose, A. (2024).
+\newblock Improving consistency classification: An innovative benchmark-based
+  approach for the ahp.
+\newblock {\em Journal of Multi-Criteria Decision Analysis}, 31(1--2):e1821.
+
+\bibitem[Cartledge et~al., 2017]{osnr_monitoring}
+Cartledge, J.~C., Guiomar, F.~P., Kschischang, F.~R., Liga, G., and Yankov,
+  M.~P. (2017).
+\newblock Signal processing for fiber-optic communications systems.
+\newblock {\em Journal of Lightwave Technology}, 35(4):1184--1197.
+
+\bibitem[Cheng et~al., 2003]{joint_node_edge_optimization}
+Cheng, X., Narahari, B., Simha, R., Cheng, M.~X., and Liu, D. (2003).
+\newblock Strong minimum energy topology in wireless sensor networks:
+  Np-completeness and heuristics.
+\newblock {\em IEEE Transactions on Mobile Computing}, 2(3):248--256.
+
+\bibitem[Curtis et~al., 2014]{interface_speed_impact}
+Curtis, A.~R., Kim, W., and Yalagandula, P. (2014).
+\newblock Mahout: Low-overhead datacenter traffic management using
+  end-host-based elephant detection.
+\newblock {\em IEEE Transactions on Network and Service Management},
+  11(3):257--270.
+
+\bibitem[Elwalid et~al., 2001]{adaptive_utilization_routing}
+Elwalid, A., Jin, C., Low, S., and Widjaja, I. (2001).
+\newblock Mate: Mpls adaptive traffic engineering.
+\newblock 3:1300--1309.
+
+\bibitem[Fey and Lenssen, 2019]{fey2019}
+Fey, M. and Lenssen, J.~E. (2019).
+\newblock Fast graph representation learning with pytorch geometric.
+\newblock {\em arXiv preprint}.
+
+\bibitem[Fortz and Thorup, 2000]{utilization_based_te}
+Fortz, B. and Thorup, M. (2000).
+\newblock Internet traffic engineering by optimizing ospf weights.
+\newblock pages 519--528.
+
+\bibitem[Fountzoula and Aravossis, 2021]{fountzoula2021}
+Fountzoula, C. and Aravossis, K. (2021).
+\newblock Analytic hierarchy process and its applications in the public sector:
+  A review.
+\newblock {\em Academy of Accounting and Financial Studies Journal},
+  25(6):1--15.
+
+\bibitem[Giouroukelis et~al., 2025]{giouroukelis2025}
+Giouroukelis, M., Mantouka, E., and Vlahogianni, E.~I. (2025).
+\newblock Using the analytical hierarchy process (ahp) to prioritize network
+  benefits when applying novel traffic management strategies.
+\newblock In {\em Transport Transitions: Advancing Sustainable and Inclusive
+  Mobility}, Lecture Notes in Mobility, page 122, Cham. Springer.
+
+\bibitem[Greenberg et~al., 2009]{distance_aware_datacenter}
+Greenberg, A., Hamilton, J.~R., Jain, N., Kandula, S., Kim, C., Lahiri, P.,
+  Maltz, D.~A., Patel, P., and Sengupta, S. (2009).
+\newblock Vl2: A scalable and flexible data center network.
+\newblock {\em ACM SIGCOMM Computer Communication Review}, 39(4):51--62.
+
+\bibitem[{HPE Aruba Networking}, 2025]{aruba2025campus}
+{HPE Aruba Networking} (2025).
+\newblock Routing and switching design: Validated solution guide.
+\newblock Technical report, HPE Aruba Networking.
+
+\bibitem[Huang et~al., 2019]{resource_aware_sdn}
+Huang, X., Cheng, S., Cao, K., Cong, P., Wei, T., and Hu, S. (2019).
+\newblock A survey of deployment solutions and optimization strategies for
+  hybrid sdn networks.
+\newblock {\em IEEE Communications Surveys \& Tutorials}, 21(2):1483--1507.
+
+\bibitem[Jiang et~al., 2023]{jiang2023}
+Jiang, W., Luo, J., He, M., and Gu, W. (2023).
+\newblock Graph neural network for traffic forecasting: The research progress.
+\newblock {\em ISPRS International Journal of Geo-Information}, 12(3):100.
+
+\bibitem[Kato et~al., 2024]{kato2024}
+Kato, J., Mita, A., Gobara, K., and Inokuchi, A. (2024).
+\newblock Deep graph attention networks.
+\newblock {\em arXiv preprint}.
+
+\bibitem[Khan and Ali, 2020]{khan2020}
+Khan, A.~U. and Ali, Y. (2020).
+\newblock Analytical hierarchy process (ahp) and analytic network process
+  methods and their applications: A twenty year review from 2000-2019.
+\newblock {\em International Journal of the Analytic Hierarchy Process},
+  12(3):369--457.
+
+\bibitem[Kipf and Welling, 2016]{kipf2016}
+Kipf, T.~N. and Welling, M. (2016).
+\newblock Semi-supervised classification with graph convolutional networks.
+\newblock {\em arXiv preprint}.
+
+\bibitem[Kouvatsos, 2011]{error_rate_impact}
+Kouvatsos, D.~D. (2011).
+\newblock Network performance engineering: A handbook on convergent
+  multi-service networks and next generation internet.
+\newblock {\em Lecture Notes in Computer Science}, 5233.
+
+\bibitem[Kvalbein et~al., 2009]{failure_aware_te}
+Kvalbein, A., Hansen, A.~F., Čičić, T., Gjessing, S., and Lysne, O. (2009).
+\newblock Fast ip network recovery using multiple routing configurations.
+\newblock {\em IEEE/ACM Transactions on Networking}, 17(2):473--486.
+
+\bibitem[Lassen et~al., 2025]{lassen2025}
+Lassen, O.~B. et~al. (2025).
+\newblock Learning traffic flows: Graph neural networks for metamodelling
+  traffic assignment.
+\newblock {\em arXiv preprint}.
+
+\bibitem[Liu et~al., 2023]{madm_heuristic_routing}
+Liu, Y., Chen, M., Zhang, X., and Wang, J. (2023).
+\newblock Heuristic path search and multi-attribute decision-making-based
+  routing method.
+\newblock {\em Sensors}, 23(23):9506.
+
+\bibitem[Lu et~al., 2025]{lu2025}
+Lu, J., Tang, C., Ma, W., and Xing, W. (2025).
+\newblock Graph-based reinforcement learning for software-defined networking
+  traffic engineering.
+\newblock {\em Journal of King Saud University - Computer and Information
+  Sciences}, 37(6):119.
+
+\bibitem[Marouani et~al., 2024]{marouani2024}
+Marouani, S., Singh, K., Jeudy, B., Bradai, A., and Habrard, A. (2024).
+\newblock Advanced traffic engineering in wan using graph attention networks.
+\newblock In {\em 2024 20th International Conference on Wireless and Mobile
+  Computing, Networking and Communications (WiMob)}, pages 657--662, Paris,
+  France. IEEE.
+
+\bibitem[Moy, 1998]{link_state_routing}
+Moy, J. (1998).
+\newblock Ospf version 2.
+\newblock {\em RFC 2328, Internet Engineering Task Force}.
+
+\bibitem[Pan et~al., 2004]{ber_monitoring}
+Pan, Z., Yu, Q., Willner, A.~E., Byer, R.~L., Kang, S., and Feinberg, J.
+  (2004).
+\newblock Bit-error-rate monitoring using spectral analysis.
+\newblock {\em IEEE Photonics Technology Letters}, 16(1):308--310.
+
+\bibitem[Rahman and Hasan, 2023]{rahman2023}
+Rahman, R. and Hasan, S. (2023).
+\newblock Data-driven traffic assignment: A novel approach for learning traffic
+  flow patterns using graph convolutional neural network.
+\newblock {\em Data Science for Transportation}, 5(2):11.
+
+\bibitem[Rashid et~al., 2024]{rashid2024performance}
+Rashid, A.~M. et~al. (2024).
+\newblock Performance evaluation using spanning tree protocol, rapid spanning
+  tree protocol, per-vlan spanning tree, and multiple spanning tree.
+\newblock {\em UHD Journal of Science and Technology}, 8(1):20--29.
+
+\bibitem[Saaty, 2003]{saaty2003}
+Saaty, T.~L. (2003).
+\newblock Decision-making with the ahp: Why is the principal eigenvector
+  necessary.
+\newblock {\em European Journal of Operational Research}, 145(1):85--91.
+
+\bibitem[Saaty, 2008]{saaty2008}
+Saaty, T.~L. (2008).
+\newblock Decision making with the analytic hierarchy process.
+\newblock {\em International Journal of Services Sciences}, 1(1):83--98.
+
+\bibitem[Sharma et~al., 2013]{holistic_network_metrics}
+Sharma, S., Staessens, D., Colle, D., Pickavet, M., and Demeester, P. (2013).
+\newblock Openflow: Meeting carrier-grade recovery requirements.
+\newblock {\em Computer Communications}, 36(6):656--665.
+
+\bibitem[Shen et~al., 2016]{bandwidth_aware_te}
+Shen, S.-H., Huang, L.-H., Yang, D.-N., and Chen, W.-T. (2016).
+\newblock Reliable multicast routing for software-defined networks.
+\newblock {\em IEEE Journal on Selected Areas in Communications},
+  34(10):2643--2656.
+
+\bibitem[Silva et~al., 2020]{routing_multiple_optimality}
+Silva, F., Carvalho, P., and Lima, S. (2020).
+\newblock Routing on multiple optimality criteria.
+\newblock {\em Computer Networks}, 178:107348.
+
+\bibitem[Sommers et~al., 2005]{packet_loss_detection}
+Sommers, J., Barford, P., Duffield, N., and Ron, A. (2005).
+\newblock Improving accuracy in end-to-end packet loss measurement.
+\newblock In {\em ACM SIGCOMM Computer Communication Review}, volume~35, pages
+  157--168. ACM.
+
+\bibitem[Stojmenovic, 2002]{geographic_routing}
+Stojmenovic, I. (2002).
+\newblock Position-based routing in ad hoc networks.
+\newblock {\em IEEE Communications Magazine}, 40(7):128--134.
+
+\bibitem[Tomaszewski et~al., 2017]{node_capacity_routing}
+Tomaszewski, L., Pioro, M., and Dzida, M. (2017).
+\newblock On the complexity of node-capacitated network design problems.
+\newblock In {\em Proceedings of the International Network Optimization
+  Conference (INOC)}, pages 423--432. Springer.
+
+\bibitem[Tomaszewski et~al., 2013]{te_multiconstraint}
+Tomaszewski, L., Pioro, M., and Żotkiewicz, M. (2013).
+\newblock On the optimal design of multi-path routing with network coding.
+\newblock {\em IEEE Transactions on Communications}, 61(7):3059--3069.
+
+\bibitem[Veličković et~al., 2017]{velickovic2017}
+Veličković, P., Cucurull, G., Casanova, A., Romero, A., Liò, P., and Bengio,
+  Y. (2017).
+\newblock Graph attention networks.
+\newblock {\em arXiv preprint}.
+
+\bibitem[Wang et~al., 2008]{latency_distance_routing}
+Wang, N., Ho, K.~H., Pavlou, G., and Howarth, M. (2008).
+\newblock An overview of routing optimization for internet traffic engineering.
+\newblock {\em IEEE Communications Surveys \& Tutorials}, 10(1):36--56.
+
+\bibitem[Wang and Crowcroft, 1996]{qos_composite_metric}
+Wang, Z. and Crowcroft, J. (1996).
+\newblock Quality-of-service routing for supporting multimedia applications.
+\newblock {\em IEEE Journal on Selected Areas in Communications},
+  14(7):1228--1234.
+
+\bibitem[WARSE, 2025]{warse2025vlan}
+WARSE (2025).
+\newblock Implementing vlan segmentation for enhanced network security and
+  performance in barobo national high school.
+\newblock {\em International Journal of Advanced Trends in Computer Science and
+  Engineering}, 14(1).
+
+\bibitem[Wu et~al., 2021]{wu2021}
+Wu, Z., Pan, S., Chen, F., Long, G., Zhang, C., and Yu, P.~S. (2021).
+\newblock A comprehensive survey on graph neural networks.
+\newblock {\em IEEE Transactions on Neural Networks and Learning Systems},
+  32(1):4--24.
+
+\bibitem[Xiao et~al., 2016]{weighted_composite_routing}
+Xiao, X., Pissinou, N., and Iyengar, S.~S. (2016).
+\newblock A novel disjoint multipath routing protocol based on link and node
+  reliability.
+\newblock {\em International Journal of Communication Systems}, 29(5):915--935.
+
+\bibitem[Ye et~al., 2025]{ye2025}
+Ye, M., Zhang, J., Guo, Z., and Chao, H.~J. (2025).
+\newblock Path-based graph neural network for robust and resilient routing in
+  distributed traffic engineering.
+\newblock {\em IEEE Journal on Selected Areas in Communications},
+  43(2):422--436.
+
+\bibitem[Yousefzadeh et~al., 2024]{yousefzadeh2024}
+Yousefzadeh, N., Sengupta, R., and Ranka, S. (2024).
+\newblock Dynamic graph attention networks for travel time distribution
+  prediction in urban arterial roads.
+\newblock {\em arXiv preprint}.
+
+\bibitem[Zhang et~al., 2019]{cpu_aware_routing}
+Zhang, Q., Liu, J., and Zhao, G. (2019).
+\newblock Cpu-aware load balancing for data center networks.
+\newblock {\em IEEE Transactions on Parallel and Distributed Systems},
+  30(7):1634--1647.
+
+\bibitem[Zhao et~al., 2021]{optical_signal_quality}
+Zhao, J., Liu, Y., and Xu, T. (2021).
+\newblock Advanced optical performance monitoring techniques for
+  next-generation photonic networks.
+\newblock {\em IEEE Communications Surveys \& Tutorials}, 23(3):2021--2047.
+
+\bibitem[Zhou et~al., 2020]{zhou2020}
+Zhou, J. et~al. (2020).
+\newblock Graph neural networks: A review of methods and applications.
+\newblock {\em AI Open}, 1:57--81.
+
+\end{thebibliography}

@@ -1,0 +1,619 @@
+\chapter{METODOLOGI PENELITIAN}
+
+\section{Waktu, Tempat, dan Jadwal Penelitian}
+
+\subsection{Waktu Pelaksanaan Penelitian}
+Penelitian ini dilaksanakan selama lima bulan, dimulai dari bulan \textbf{Januari} hingga \textbf{Mei}. Keseluruhan proses penelitian mencakup enam tahapan utama yang dilaksanakan secara berurutan dan iteratif, yaitu studi literatur, analisis sistem eksisting, pengumpulan dan preprocessing data, pengembangan model kecerdasan buatan, implementasi sistem, serta pengujian dan evaluasi performa.
+
+\subsection{Tempat Pelaksanaan Penelitian}
+Penelitian ini dilaksanakan di PT Lare Osing Ndo yang berlokasi di Jl. Perumahan Griya Gurit Permai Blok ii No.16, Guri, Pengatigan, Kec. Rogojampi, Kabupaten Banyuwangi, Jawa Timur 68462. Pengambilan data primer dilakukan secara langsung pada infrastruktur jaringan perusahaan yang terdiri dari 27 perangkat aktif dengan kombinasi router dan switch dari vendor Juniper, Huawei, dan MikroTik.
+
+\subsection{Jadwal Penelitian}
+Jadwal kegiatan penelitian dirancang secara iteratif mengingat sifat pengembangan sistem berbasis kecerdasan buatan yang memerlukan siklus pengujian dan penyempurnaan berulang. Rincian lengkap jadwal penelitian disajikan pada Tabel \ref{tab:jadwal_penelitian}.
+
+\begin{table}[H]
+    \centering
+    \caption{Jadwal Kegiatan Penelitian}
+    \label{tab:jadwal_penelitian}
+    \begin{tabular}{|c|l|c|c|c|c|c|}
+        \hline
+        \textbf{No} & \textbf{Kegiatan} & \textbf{Jan} & \textbf{Feb} & \textbf{Mar} & \textbf{Apr} & \textbf{Mei} \\ \hline
+        1 & Studi Literatur & \checkmark & & & & \\ \hline
+        2 & Analisis Sistem Eksisting & \checkmark & \checkmark & & & \\ \hline
+        3 & Pengumpulan Data & & \checkmark & \checkmark & & \\ \hline
+        4 & Preprocessing \& Pelabelan & & & \checkmark & & \\ \hline
+        5 & Pengembangan Model AI & & & \checkmark & \checkmark & \\ \hline
+        6 & Implementasi Sistem & & & & \checkmark & \checkmark \\ \hline
+        7 & Pengujian \& Evaluasi & & & & \checkmark & \checkmark \\ \hline
+        8 & Penyusunan Laporan & & & \checkmark & \checkmark & \checkmark \\ \hline
+    \end{tabular}
+\end{table}
+
+\section{Tahapan Penelitian}
+Penelitian ini dirancang mengikuti metodologi penelitian kuantitatif dengan pendekatan eksperimental. Alur penelitian secara umum mengikuti kerangka kerja \textit{Machine Learning Development Lifecycle} yang divisualisasikan pada Gambar \ref{fig:alur_penelitian_waterfall}.
+
+\begin{figure}[H]
+    \centering
+    \resizebox{\textwidth}{!}{%
+    \begin{tikzpicture}[
+        % Definisi Gaya Node
+        titlebox/.style={
+            rectangle,
+            rounded corners=3pt,
+            draw=black,
+            thick,
+            fill=white,
+            font=\bfseries\small,
+            anchor=south,
+            minimum height=0.8cm,
+            align=center
+        },
+        contentbox/.style={
+            rectangle,
+            rounded corners=5pt,
+            draw=black,
+            thick,
+            fill=white,
+            align=left,
+            text width=4.8cm,
+            minimum height=2.8cm,
+            font=\footnotesize,
+            drop shadow
+        },
+        arrowline/.style={
+            thick,
+            ->,
+            >=stealth,
+            rounded corners=5pt
+        }
+    ]
+
+    % --- TAHAP 1: PERENCANAAN ---
+    \coordinate (pos1) at (0,0);
+    \node [contentbox] (box1) at (pos1) {
+        1. Identifikasi Masalah\\
+        2. Studi Literatur (GAT, AHP, SNMP)
+    };
+    \node [titlebox] (title1) at (box1.north) {Perencanaan};
+
+    % --- TAHAP 2: DESAIN & DATA ---
+    \coordinate (pos2) at (6.0, -2.5);
+    \node [contentbox] (box2) at (pos2) {
+        1. Alur Diagram Sistem\\
+        2. Desain Antarmuka\\
+        3. Physical Data Model
+    };
+    \node [titlebox] (title2) at (box2.north) {Desain Sistem};
+
+    % --- TAHAP 3: PENGEMBANGAN AI ---
+    \coordinate (pos3) at (12.0, -5);
+    \node [contentbox] (box3) at (pos3) {
+        1. Hitung Bobot AHP\\
+        2. Pelabelan Data (\textit{Ground Truth})\\
+        3. Konversi Dataset ke Graf\\
+        4. Training GAT \& Optimasi
+    };
+    \node [titlebox] (title3) at (box3.north) {Pembuatan Model};
+
+    % --- TAHAP 4: INTEGRASI & EVALUASI ---
+    \coordinate (pos4) at (18.0, -7.5);
+    \node [contentbox] (box4) at (pos4) {
+        1. Integrasi Backend \& ML\\
+        2. Visualisasi Frontend\\
+        3. Pengujian \& Evaluasi Model
+    };
+    \node [titlebox] (title4) at (box4.north) {Integrasi \& Evaluasi};
+
+    % --- MENGGAMBAR GARIS PENGHUBUNG ---
+    \draw [arrowline] (box1.east) -- ++(0.5,0) |- (title2.north);
+    \draw [arrowline] (box2.east) -- ++(0.5,0) |- (title3.north);
+    \draw [arrowline] (box3.east) -- ++(0.5,0) |- (title4.north);
+
+    \end{tikzpicture}
+    }
+    \caption{Alur Metode Penelitian}
+    \label{fig:alur_penelitian_waterfall}
+\end{figure}
+
+\subsection{Identifikasi Masalah dan Studi Literatur}
+Tahap awal penelitian dimulai dengan identifikasi masalah pada sistem manajemen jaringan eksisting PT Lare Osing Ndo serta studi literatur terkait.
+
+\paragraph{A. Analisis Masalah Sistem Eksisting}
+Infrastruktur jaringan PT Lare Osing Ndo saat ini menggunakan topologi hybrid dengan kombinasi perangkat dari Juniper, Huawei, dan MikroTik. Manajemen lalu lintas data pada layer 2 dilakukan melalui konfigurasi routing VLAN secara manual. Pendekatan ini memiliki beberapa kelemahan mendasar:
+\begin{enumerate}
+    \item \textbf{Risiko Looping dan Human Error:} Tanpa mekanisme loop prevention otomatis yang cerdas, kesalahan konfigurasi manual sering menyebabkan broadcast storm. Konfigurasi berulang pada perangkat multi-vendor juga meningkatkan risiko kesalahan sintaks.
+    \item \textbf{Distribusi Trafik Tidak Optimal:} Keputusan routing berbasis intuisi administrator seringkali menyebabkan ketidakseimbangan beban, di mana beberapa link mengalami kongesti sementara link lain \textit{idle}.
+    \item \textbf{Sifat Reaktif:} Sistem saat ini tidak memiliki mekanisme prediktif. Penanganan masalah (seperti link failure) dilakukan setelah kejadian (reaktif), yang membutuhkan waktu diagnosis dan konfigurasi ulang manual, sehingga berpotensi melanggar SLA.
+\end{enumerate}
+
+\paragraph{B. Studi Literatur}
+Studi literatur dilakukan untuk mengkaji \textit{state-of-the-art} dalam intelligent network management, khususnya aplikasi Graph Neural Networks (GNN) dan Graph Attention Networks (GAT) untuk optimasi routing, metode \textit{Multi-Criteria Decision Making} (MCDM) seperti AHP, serta protokol monitoring SNMP.
+
+\subsection{Desain Sistem}
+
+\subsubsection{A. Alur Diagram Sistem}
+\label{subsec:alur_sistem}
+
+Gambar \ref{fig:model_flow} mengilustrasikan arsitektur sistem secara menyeluruh, mulai dari pengumpulan data mentah dari perangkat jaringan hingga proses evaluasi model. Penjelasan rinci mengenai setiap tahapan dalam diagram tersebut diuraikan pada sub-bab berikut.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=1.0\textwidth]{images/model_flow.png}
+    \caption{Arsitektur Sistem Rekomendasi Jalur Berbasis AI}
+    \label{fig:model_flow}
+\end{figure}
+
+% ========================================
+% TAHAP 1: PENGUMPULAN DAN PREPROCESSING
+% ========================================
+\paragraph{Tahap 1: Pengumpulan dan Preprocessing Data}
+Data primer dikumpulkan secara real-time melalui protokol SNMP dengan interval polling 1 menit.
+
+\textbf{Mekanisme Pengumpulan.} Sistem melakukan polling SNMP ke perangkat Juniper, Huawei, dan MikroTik. Data yang diambil meliputi:
+\begin{enumerate}[label=\alph*.]
+    \item \textbf{Node Metrics:} CPU usage, RAM usage, throughput in/out, dan status operasional.
+    \item \textbf{Edge Metrics:} Bandwidth utilization, link speed, error rate, dan status link.
+    \item \textbf{VLAN Config:} VLAN ID dan port membership.
+\end{enumerate}
+
+\textbf{Preprocessing.} Seluruh data numerik dinormalisasi menggunakan teknik Min-Max scaling agar berada dalam rentang [0,1]. Untuk metrik di mana nilai lebih rendah lebih baik (seperti CPU usage atau latency), dilakukan inversi skor.
+
+% ========================================
+% TAHAP 2: PELABELAN DATA
+% ========================================
+\paragraph{Tahap 2: Pembuatan Dataset dan Pelabelan Berbasis Aturan}
+Dikarenakan tidak tersedianya \textit{ground truth} historis untuk "jalur optimal", penelitian ini menggunakan pendekatan \textit{hybrid}.
+
+\textbf{Metode Pelabelan.} Label kualitas jalur ($Q_{\text{path}}$) dihasilkan secara sintetis menggunakan sistem berbasis aturan (\textit{Rule-Based System}) yang mengintegrasikan bobot AHP. Perhitungan skor node dan edge menggunakan persamaan (2.1) dan (2.2) yang telah dijelaskan pada Bab 2. Label akhir jalur dihitung menggunakan persamaan (2.3) dengan penalti hop yang didefinisikan pada persamaan (2.4).
+
+Dataset yang dihasilkan terdiri dari 10.000 sampel yang mencakup jalur optimal (hasil Dijkstra) dan jalur alternatif (hasil random walk).
+
+% ========================================
+% TAHAP 3: PENGEMBANGAN MODEL
+% ========================================
+\paragraph{Tahap 3: Pengembangan dan Pelatihan Model AI}
+
+Inti dari kecerdasan sistem adalah model \textit{Graph Attention Network} (GAT). Model ini dirancang dengan 3 layer GAT (\textit{Input, Hidden, Output}) untuk mempelajari representasi fitur \textit{node} dan \textit{edge}, serta sebuah \textit{MLP predictor} untuk memprediksi skor kualitas jalur. Proses pengembangan model melibatkan dua tahap utama: penentuan bobot prioritas fitur menggunakan AHP dan pelatihan model GAT menggunakan data ternormalisasi.
+
+% ========================================
+% 1. GAMBAR TOPOLOGI (VISUALISASI DATA)
+% ========================================
+\textbf{Ilustrasi Topologi Jaringan untuk Simulasi.} Untuk memberikan gambaran konkret tentang struktur data yang diproses oleh model GAT, Gambar \ref{fig:sim_topology} menunjukkan topologi sederhana yang akan digunakan sebagai contoh perhitungan numerik pada sub-bab berikutnya. Topologi ini terdiri dari 3 node (A, B, C) yang merepresentasikan perangkat jaringan.
+
+\begin{figure}[H]
+    \centering
+    \begin{tikzpicture}[
+        node distance=4cm,
+        every node/.style={font=\small},
+        router/.style={circle, draw=black, thick, fill=white, minimum size=1.0cm},
+        target/.style={circle, draw=blue, thick, fill=blue!10, minimum size=1.0cm},
+        arrow/.style={-Latex, thick}
+    ]
+        % Nodes
+        \node[router] (A) {A};
+        \node[target, right of=A] (B) {B};
+        \node[router, right of=B] (C) {C};
+
+        % Edges
+        \draw[arrow] (A) -- node[above] {\scriptsize Edge AB} node[below, text=red] {\scriptsize $\alpha_{BA}=0.333$} (B);
+        \draw[arrow] (B) -- node[above] {\scriptsize Edge BC} (C);
+
+        % Annotations for Node A
+        \node[below=0.3cm of A, align=center, font=\scriptsize, color=gray] {
+            $\vec{h}_A$ (Input Feature):\\
+            $[0.60, 0.40, 0.50, 0.20]^T$
+        };
+
+        % Annotations for Node B (Box)
+        \node[below=0.3cm of B, align=left, font=\scriptsize, draw, dashed, fill=white] {
+            \textbf{Metrics Node B ($f_i$):}\\
+            CPU: 0.60\\
+            RAM: 0.40\\
+            Load: 0.50\\
+            Loss: 0.20
+        };
+
+        % Path Label
+        \node[above=0.5cm of B, font=\bfseries] {Jalur Simulasi: $A \rightarrow B \rightarrow C$};
+
+    \end{tikzpicture}
+    \caption{Topologi Sederhana untuk Simulasi Perhitungan Numerik}
+    \label{fig:sim_topology}
+\end{figure}
+
+Topologi ini akan digunakan secara konsisten dalam contoh perhitungan AHP, \textit{rule-based labeling}, dan simulasi \textit{forward pass} GAT untuk memastikan kontinuitas pemahaman.
+
+% ========================================
+% 2. HITUNG BOBOT AHP
+% ========================================
+
+\begin{enumerate}[label=(\Alph*.)]
+
+\item \textbf{Perhitungan Bobot Prioritas dengan Metode AHP.} Metode AHP digunakan untuk mengkuantifikasi preferensi pakar menjadi bobot numerik yang valid.
+
+\textit{Tahapan Perhitungan AHP.} Proses penentuan bobot dilakukan melalui langkah-langkah sistematis yang telah dijelaskan pada Sub-bab 2.1.4. Berikut contoh perhitungan manual untuk \textbf{Kriteria Node}.
+
+\begin{enumerate}
+    \item \textbf{Penyusunan Matriks Perbandingan Berpasangan} \\
+    Matriks disusun berdasarkan agregasi kuesioner pakar menggunakan rata-rata geometrik ($A$) sesuai dengan struktur matriks yang dijelaskan pada persamaan (2.5):
+    \begin{equation*}
+    A = \begin{bmatrix}
+    1 & 2 & 3 & 5 \\
+    1/2 & 1 & 2 & 3 \\
+    1/3 & 1/2 & 1 & 2 \\
+    1/5 & 1/3 & 1/2 & 1
+    \end{bmatrix}
+    \end{equation*}
+
+    \item \textbf{Normalisasi Matriks} \\
+    Setiap kolom dinormalisasi menggunakan persamaan (2.6) dengan membaginya terhadap jumlah total kolom tersebut.
+    \begin{enumerate}[label=\alph*.]
+        \item Jumlah Kolom 1 (CPU): $1 + 0.5 + 0.33 + 0.2 = 2.03$
+        \item Normalisasi elemen baris 1, kolom 1: $1 / 2.03 = 0.49$
+    \end{enumerate}
+    Dilakukan untuk seluruh sel hingga terbentuk matriks ternormalisasi $N$.
+
+    \item \textbf{Perhitungan Vektor Bobot Prioritas ($w$)} \\
+    Bobot dihitung dari rata-rata setiap baris matriks ternormalisasi menggunakan persamaan (2.7). Contoh untuk bobot CPU Usage ($w_1$):
+    \begin{align*}
+        w_1 &= \frac{0.49 + 0.52 + 0.46 + 0.45}{4} \\
+        w_1 &= \frac{1.92}{4} = \mathbf{0.48} \approx 0.466 \text{ (setelah agregasi pakar)}
+    \end{align*}
+
+    \item \textbf{Uji Konsistensi} \\
+    Validitas diukur menggunakan \textit{Consistency Ratio} (CR) sesuai persamaan (2.8), (2.9), dan (2.10).
+    \begin{enumerate}[label=\alph*.]
+        \item Menghitung nilai Eigen Maksimum ($\lambda_{max}$):
+        $$ \lambda_{max} = \frac{1}{n} \sum \frac{(Aw)_i}{w_i} \approx 4.01 $$
+        \item Menghitung \textit{Consistency Index} (CI) dan \textit{Ratio} (CR):
+        $$ CI = \frac{4.01 - 4}{4-1} = 0.0033 $$
+        $$ CR = \frac{CI}{RI} = \frac{0.0033}{0.90} = 0.0037 < 0.1 \text{ (Konsisten)} $$
+    \end{enumerate}
+\end{enumerate}
+
+\textit{Hasil Pembobotan Kriteria Node.} Berdasarkan perhitungan lengkap menggunakan data dari seluruh pakar, diperoleh bobot final sebagai berikut:
+\begin{table}[H]
+    \centering
+    \small
+    \caption{Hasil Bobot AHP Kriteria Node}
+    \label{tab:ahp_node_res}
+    \begin{tabular}{|l|c|c|}
+        \hline
+        \textbf{Kriteria} & \textbf{Bobot ($w_i$)} & \textbf{Prioritas} \\ \hline
+        CPU Usage & 0.466 & 1 \\ \hline
+        RAM Usage & 0.277 & 2 \\ \hline
+        Network Load & 0.161 & 3 \\ \hline
+        Packet Loss & 0.096 & 4 \\ \hline
+    \end{tabular}
+\end{table}
+
+% ========================================
+% 3. GROUND TRUTH (LABELING)
+% ========================================
+\item \textbf{Perhitungan Numerik Pelabelan Data (Ground Truth).} Sebelum pelatihan model GAT, dataset perlu dilabeli untuk keperluan \textit{Supervised Learning}.
+
+Sebagai validasi, berikut adalah simulasi perhitungan untuk jalur $A \rightarrow B \rightarrow C$ berdasarkan data pada Gambar \ref{fig:sim_topology}:
+
+\textit{Diketahui:} Node B memiliki metrik ternormalisasi: CPU=0.60, RAM=0.40, Load=0.50, Loss=0.20. Bobot AHP Node ($w_i$) diambil dari Tabel \ref{tab:ahp_node_res}.
+
+\textit{Langkah 1: Hitung Skor Node B ($Q_{\text{node}}$).} Perhitungan dilakukan menggunakan formula agregasi terbobot sesuai persamaan (2.1):
+\begin{align*}
+    Q_{\text{node}}(B) &= \sum_{i=1}^{4} (1 - f_i) \cdot w_i \\
+    &= (0.40 \cdot 0.466) + (0.60 \cdot 0.277) + (0.50 \cdot 0.161) + (0.80 \cdot 0.096) \\
+    &= 0.1864 + 0.1662 + 0.0805 + 0.0768 = \mathbf{0.5099}
+\end{align*}
+
+\textit{Langkah 2: Hitung Skor Jalur ($Q_{\text{path}}$).} Menggunakan asumsi total skor komponen jalur lain adalah 2.8630 dan $k=3$, perhitungan mengikuti persamaan (2.3) dan (2.4):
+\begin{align*}
+    Q_{\text{path}} &= \left( \frac{2.8630}{5} \right) \times (1 - 0.05 \cdot (3-1)) \\
+    &= 0.5726 \times 0.90 = \mathbf{0.5153}
+\end{align*}
+Nilai \textbf{0.5153} ini digunakan sebagai target label (\textit{ground truth}).
+
+% ========================================
+% 4. KONVERSI DATA (PREPROCESSING)
+% ========================================
+\item \textbf{Konversi Dataset ke Struktur Graf.}
+Sebelum komputasi, data tabular dikonversi menjadi objek graf (tensor).
+
+\textit{Simulasi Konversi Data ke Tensor.} Menggunakan topologi Gambar \ref{fig:sim_topology}, dengan asumsi data mentah sebagai berikut:
+
+\begin{table}[H]
+    \centering
+    \caption{Data Mentah Fitur Node (Ternormalisasi)}
+    \label{tab:node_data_raw}
+    \begin{tabular}{|c|c|c|c|c|c|}
+    \hline
+    \textbf{Node} & \textbf{ID} & \textbf{CPU} & \textbf{RAM} & \textbf{Load} & \textbf{P.Loss} \\ \hline
+    Router A & 0 & 0.60 & 0.40 & 0.50 & 0.20 \\ \hline
+    Router B & 1 & 0.55 & 0.45 & 0.40 & 0.10 \\ \hline
+    Router C & 2 & 0.70 & 0.30 & 0.60 & 0.15 \\ \hline
+    \end{tabular}
+\end{table}
+
+\begin{table}[H]
+    \centering
+    \caption{Data Mentah Koneksi (Topologi)}
+    \label{tab:edge_data_raw}
+    \begin{tabular}{|c|c|c|c|}
+    \hline
+    \textbf{Source} & \textbf{Target} & \textbf{Link BW Util} & \textbf{Link Latency} \\ \hline
+    Router A (0) & Router B (1) & 0.80 & 0.20 \\ \hline
+    Router B (1) & Router C (2) & 0.40 & 0.10 \\ \hline
+    \end{tabular}
+\end{table}
+
+Berdasarkan tabel di atas, \textit{preprocessing module} mengubahnya menjadi tiga tensor utama:
+
+\textit{a. Tensor Fitur Node ($\mathbf{X}$).} Baris merepresentasikan indeks node (0, 1, 2).
+\begin{equation}
+    \mathbf{X} =
+    \begin{bmatrix}
+    0.60 & 0.40 & 0.50 & 0.20 \\
+    0.55 & 0.45 & 0.40 & 0.10 \\
+    0.70 & 0.30 & 0.60 & 0.15
+    \end{bmatrix}
+    \begin{matrix}
+    \leftarrow \text{Node 0 (A)} \\
+    \leftarrow \text{Node 1 (B)} \\
+    \leftarrow \text{Node 2 (C)}
+    \end{matrix}
+\end{equation}
+
+\textit{b. Tensor Konektivitas (\textit{Edge Index}).} Format Coordinate List (COO).
+\begin{equation}
+    \text{Edge Index} =
+    \begin{bmatrix}
+    0 & 1 \\
+    1 & 2
+    \end{bmatrix}
+    \begin{matrix}
+    \leftarrow \text{Row Source} \\
+    \leftarrow \text{Row Target}
+    \end{matrix}
+\end{equation}
+
+\textit{c. Tensor Fitur Edge ($\mathbf{E}_{attr}$).} Fitur fisik disusun urut sesuai urutan pada \textit{Edge Index}:
+\begin{equation}
+    \mathbf{E}_{attr} =
+    \begin{bmatrix}
+    0.80 & 0.20 \\
+    0.40 & 0.10
+    \end{bmatrix}
+    \begin{matrix}
+    \leftarrow \text{Link } A \to B \\
+    \leftarrow \text{Link } B \to C
+    \end{matrix}
+\end{equation}
+
+% ========================================
+% 5. FORWARD PASS (PREDIKSI)
+% ========================================
+\item \textbf{Perhitungan Numerik GAT dengan Integrasi Bobot AHP.}
+Bagian ini mensimulasikan proses \textit{forward pass} pada satu layer GAT. Matriks transformasi $\mathbf{W}$ dalam GAT diinisialisasi menggunakan metode Xavier Uniform dan nilainya dipelajari selama proses pelatihan.
+
+\textit{Tahap 1: Transformasi Linear.} Fitur input $\vec{h}_i$ diproyeksikan ke ruang fitur baru $\vec{z}_i$ menggunakan Matriks transformasi $\mathbf{W}$ sesuai persamaan (2.11).
+Misal $\vec{h}_A = [0.60, 0.40, 0.50, 0.20]^T$ dan $\mathbf{W}$ hasil training adalah:
+\begin{align*}
+    \vec{z}_A &= \mathbf{W}\vec{h}_A =
+    \begin{bmatrix}
+    1.40 & 0.10 & 0.08 & 0.05 \\
+    0.10 & 0.85 & 0.07 & 0.04 \\
+    0.08 & 0.07 & 0.50 & 0.03 \\
+    0.05 & 0.04 & 0.03 & 0.30
+    \end{bmatrix}
+    \begin{bmatrix} 0.60 \\ 0.40 \\ 0.50 \\ 0.20 \end{bmatrix}
+    = \begin{bmatrix} \mathbf{0.930} \\ \mathbf{0.443} \\ \mathbf{0.332} \\ \mathbf{0.121} \end{bmatrix}
+\end{align*}
+
+\textit{Tahap 2: Mekanisme Atensi (Attention Mechanism).}
+Proses ini menentukan seberapa penting informasi dari Node A bagi Node B. Perhitungan dilakukan melalui empat langkah rinci:
+
+\textbf{a. Konkatenasi Fitur.}
+Pertama, fitur transformasi Node B ($\vec{z}_B$) dan Node A ($\vec{z}_A$) digabungkan (concatenation) sesuai persamaan (2.12). Misalkan $\vec{z}_B$ (target) memiliki nilai $[0.86, 0.44, 0.30, 0.12]^T$:
+\begin{align*}
+    \text{Concat}_{BA} &= [\vec{z}_B \parallel \vec{z}_A] \\
+    &= [0.86, 0.44, 0.30, 0.12 \parallel 0.93, 0.44, 0.33, 0.12]^T
+\end{align*}
+Vektor gabungan ini berdimensi $1 \times 8$ (karena $F'=4$).
+
+\textbf{b. Perhitungan Koefisien Atensi Mentah.}
+Vektor gabungan dikalikan dengan vektor bobot atensi $\vec{a}$ (parameter yang dipelajari). Misalkan hasil \textit{dot product} adalah 1.242:
+\begin{align*}
+    c_{BA} &= \vec{a}^T \cdot \text{Concat}_{BA} = 1.242
+\end{align*}
+
+\textbf{c. Aktivasi LeakyReLU.}
+
+Untuk menangani non-linearitas, digunakan fungsi LeakyReLU sesuai persamaan (2.13) dengan \textit{negative slope} 0.2.
+\begin{align*}
+    e_{BA} &= \text{LeakyReLU}(c_{BA}) = \mathbf{1.242} \quad (\text{karena } 1.242 > 0)
+\end{align*}
+Sebagai pembanding untuk Softmax, diasumsikan nilai atensi diri sendiri (\textit{self-loop}) Node B adalah $e_{BB} = 1.935$.
+\textbf{d. Normalisasi Softmax.}
+Nilai atensi dinormalisasi menggunakan persamaan (2.14) agar jumlah totalnya menjadi 1:
+\begin{align*}
+    \alpha_{BA} &= \frac{\exp(e_{BA})}{\exp(e_{BA}) + \exp(e_{BB})} \\
+    &= \frac{e^{1.242}}{e^{1.242} + e^{1.935}} \\
+    &= \frac{3.462}{3.462 + 6.924} \\
+    &= \frac{3.462}{10.386} = \mathbf{0.333}
+\end{align*}
+Nilai $\alpha_{BA} = 0.333$ inilah yang digunakan sebagai bobot untuk mengalikan fitur Node A pada tahap agregasi.
+
+\textit{Tahap 3: Agregasi Fitur.} Fitur baru untuk Node B ($\vec{h}'_B$) dihitung menggunakan persamaan (2.15):
+\begin{equation}
+    \vec{h}'_B = \sigma \left( \sum_{j \in \mathcal{N}(B)} \alpha_{Bj} \mathbf{W} \vec{h}_j \right)
+\end{equation}
+
+\textit{Tahap 4: Prediksi Akhir (Output Layer).}
+Vektor fitur baru $\vec{h}'_B$ diproses oleh MLP untuk menghasilkan skor.
+Misalkan hasil agregasi $\vec{h}'_B = [0.85, 0.42, 0.35, 0.15]^T$, bobot MLP $\mathbf{W}_{\text{out}} = [0.2, 0.5, 0.3, 0.1]^T$ dan bias $b=0.05$.
+
+Maka prediksi skor ($\hat{Q}_{\text{path}}$) dihitung:
+\begin{align*}
+    \hat{Q}_{\text{path}} &= (\mathbf{W}_{\text{out}}^T \cdot \vec{h}'_B + b) \\
+    &= (0.2 \cdot 0.85) + (0.5 \cdot 0.42) + (0.3 \cdot 0.35) + (0.1 \cdot 0.15) + 0.05 \\
+    &= 0.17 + 0.21 + 0.105 + 0.015 + 0.05 \\
+    &= \mathbf{0.55}
+\end{align*}
+Nilai prediksi \textbf{0.55} ini mendekati target \textbf{0.5153}.
+
+% ========================================
+% 6. BACKPROPAGATION (PEMBELAJARAN)
+% ========================================
+\item \textbf{Optimasi dan Pembaruan Bobot (Backpropagation).}
+Mekanisme pembaruan bobot untuk meminimalkan fungsi kerugian (MSE) sesuai persamaan (2.5) di Bab 2.
+
+\textit{Simulasi Numerik Pembaruan Bobot.} Contoh update elemen $W_{1,1}$ (awal \textbf{1.40}).
+\begin{enumerate}
+    \item \textbf{Hitung Gradien ($\nabla W$):} Asumsi hasil perhitungan gradien oleh PyTorch adalah \textbf{0.50}.
+    \item \textbf{Terapkan Rumus Update:} Menggunakan persamaan (2.7) dengan $\eta = 0.01$.
+    \begin{align*}
+        W_{1,1}^{(\text{baru})} &= W_{1,1}^{(\text{lama})} - (\eta \times \text{Gradien}) \\
+        &= 1.40 - (0.01 \times 0.50) \\
+        &= 1.40 - 0.005 \\
+        &= \mathbf{1.395}
+    \end{align*}
+\end{enumerate}
+Perubahan kecil ini menunjukkan bahwa model telah "belajar".
+
+% ========================================
+% 7. PENGUJIAN & EVALUASI
+% ========================================
+\paragraph{Tahap 4: Pengujian dan Evaluasi Model}
+Metrik utama yang digunakan adalah \textit{Mean Squared Error} (MSE) sesuai persamaan (2.5):
+
+\textbf{Simulasi Perhitungan Evaluasi.}
+\begin{table}[H]
+\centering
+\small
+\caption{Simulasi Perhitungan Error Prediksi (MSE)}
+\label{tab:mse_calc}
+    \begin{tabular}{|c|c|c|c|c|}
+        \hline
+        \textbf{Sampel} & \textbf{Target ($Q_{\text{target}}$)} & \textbf{Prediksi ($Q_{\text{pred}}$)} & \textbf{Selisih (Error)} & \textbf{Kuadrat Error (SE)} \\ \hline
+        1 & 0.850 & 0.835 & -0.015 & 0.000225 \\ \hline
+        2 & 0.420 & 0.450 & +0.030 & 0.000900 \\ \hline
+        3 & 0.650 & 0.648 & -0.002 & 0.000004 \\ \hline
+        4 & 0.210 & 0.250 & +0.040 & 0.001600 \\ \hline
+        5 & 0.515 & 0.550 & +0.035 & 0.001225 \\ \hline
+        \multicolumn{4}{|r|}{\textbf{Total Sum of Squared Errors (SSE)}} & \textbf{0.003954} \\ \hline
+    \end{tabular}
+\end{table}
+
+Berdasarkan data pada Tabel \ref{tab:mse_calc}, perhitungan nilai MSE adalah:
+\begin{align*}
+    MSE &= \frac{\text{Total SSE}}{N} \\
+    &= \frac{0.003954}{5} \\
+    &= \mathbf{0.00079}
+\end{align*}
+Nilai yang sangat rendah ini mengindikasikan model memiliki akurasi yang tinggi.
+
+% ========================================
+% TAHAP 5: IMPLEMENTASI INFERENSI
+% ========================================
+\paragraph{Tahap 5: Implementasi Inferensi dan Integrasi Sistem}
+Setelah model GAT berhasil dilatih dan divalidasi, model tersebut diekspor ke dalam format produksi untuk digunakan dalam proses inferensi \textit{real-time}. Tahap ini mengintegrasikan model AI ke dalam ekosistem aplikasi "Laros Watch" yang menghubungkan infrastruktur fisik jaringan dengan antarmuka pengguna.
+
+\textbf{Arsitektur Sistem.} Gambar \ref{fig:sys_arch} mengilustrasikan arsitektur \textit{full-stack} yang dibangun untuk mendukung proses inferensi ini. Sistem menggunakan pendekatan \textit{Microservices} untuk memisahkan logika bisnis (Backend), manajemen data jaringan, dan komputasi AI.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=1.0\textwidth]{images/laros_watch_infra.png}
+    \caption{Arsitektur Implementasi Sistem Laros Watch}
+    \label{fig:sys_arch}
+\end{figure}
+
+Proses inferensi melibatkan kolaborasi antar komponen berikut:
+\begin{enumerate}
+    \item \textbf{Data Ingestion Layer (Physical Network \& SNMP):}
+    Komponen \textit{Core Backend} yang dibangun menggunakan \textit{runtime} \textbf{Bun} dan framework \textbf{Hono} bertindak sebagai orkestrator utama. Layanan ini menjalankan protokol SNMP untuk menarik data telemetri (CPU, Throughput, Error Rate) secara periodik dari perangkat jaringan (Router/Switch) yang terdaftar.
+
+    \item \textbf{AI/ML Engine Service:}
+    Untuk menjaga performa, modul AI dipisahkan dalam \textit{container} Docker tersendiri. Layanan ini dibangun menggunakan \textbf{FastAPI} (Python) yang memuat model GAT (\textit{PyTorch} `.pth` file) yang telah dilatih.
+
+    \textit{Mekanisme Inferensi:}
+    \begin{enumerate}
+        \item Backend mengirimkan data topologi (Edge Index) dan fitur node terbaru (Matriks $\mathbf{X}$) ke layanan FastAPI melalui REST API.
+        \item Model GAT melakukan \textit{forward pass} untuk memprediksi skor kualitas jalur ($Q_{\text{path}}$) tanpa melakukan \textit{backpropagation} (mode \texttt{eval}).
+        \item Hasil prediksi dikembalikan ke Backend dalam format JSON.
+    \end{enumerate}
+
+    \item \textbf{Visualization Layer (Frontend):}
+    Sisi klien dibangun menggunakan \textbf{SvelteKit}. Hasil rekomendasi jalur dari AI divisualisasikan menggunakan peta interaktif (\textbf{Leaflet}) yang didukung oleh layanan routing \textbf{OSRM} untuk memetakan jalur logis jaringan ke koordinat geografis fisik.
+\end{enumerate}
+
+\subsubsection{B. Desain Antarmuka Sistem}
+Antarmuka pengguna (Presentation Layer) dirancang untuk memberikan visibilitas menyeluruh kepada administrator jaringan. Fokus utama desain UI/UX meliputi:
+
+\begin{enumerate}[label=\alph*.]
+    \item \textbf{Metrics Dashboard:} Panel yang menampilkan ringkasan metrik kesehatan jaringan (CPU, RAM, Traffic) dan lain-lain. Rancangan tampilan dashboard dapat dilihat pada Gambar \ref{fig:ui_dashboard}.
+
+    \begin{figure}[H]
+        \centering
+        \includegraphics[width=0.85\textwidth]{images/dashboard.png}
+        \caption{Rancangan Antarmuka Metrics Dashboard}
+        \label{fig:ui_dashboard}
+    \end{figure}
+
+    \item \textbf{Network Map:} Visualisasi topologi jaringan dinamis yang menampilkan status real-time perangkat (up/down) dan koneksi, sebagaimana ditunjukkan pada Gambar \ref{fig:ui_topology}.
+
+    \begin{figure}[H]
+        \centering
+        \includegraphics[width=0.85\textwidth]{images/map.png}
+        \caption{Visualisasi Topologi Jaringan Real-time}
+        \label{fig:ui_topology}
+    \end{figure}
+
+    \item \textbf{Path Recommendation Visualization:} Penyorotan (\textit{highlighting}) jalur optimal yang direkomendasikan sistem pada peta topologi untuk memudahkan pengambilan keputusan. Contoh visualisasi rekomendasi dapat dilihat pada Gambar \ref{fig:ui_path}.
+
+    \begin{figure}[H]
+        \centering
+        \includegraphics[width=0.85\textwidth]{images/maph.png}
+        \caption{Visualisasi Highlighting Jalur Rekomendasi}
+        \label{fig:ui_path}
+    \end{figure}
+\end{enumerate}
+
+\subsubsection{C. PDM (Physical Data Model)}
+Perancangan basis data diimplementasikan menggunakan sistem manajemen basis data relasional (RDBMS) yang mendukung integritas referensial dan skalabilitas. Skema ini dirancang untuk memisahkan data inventaris jaringan yang bersifat statis dengan data telemetri (\textit{time-series}) yang bersifat dinamis. Struktur lengkap tabel dan relasi antar entitas ditunjukkan pada Gambar \ref{fig:erd_diagram}.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\textwidth]{images/watch_erd.png}
+    \caption{Diagram Physical Data Mode}
+    \label{fig:erd_diagram}
+\end{figure}
+
+Struktur basis data terdiri dari tiga kelompok entitas utama, yaitu manajemen topologi, penyimpanan histori data, dan manajemen logis jaringan. Berikut adalah deskripsi rinci dari entitas-entitas tersebut:
+
+\paragraph{1. Entitas Manajemen Topologi Fisik}
+Kelompok tabel ini merepresentasikan infrastruktur fisik jaringan dan konektivitasnya:
+\begin{enumerate}[label=\alph*.]
+    \item \textbf{nodes:} Tabel ini merupakan entitas induk yang menyimpan data perangkat jaringan. Atribut kunci meliputi lokasi geografis (\texttt{lat, lng}) untuk visualisasi peta, \texttt{ipMgmt} untuk akses SNMP, serta status operasional perangkat terkini. Identifikasi unik menggunakan format \textit{nanoid}.
+    \item \textbf{interfaces:} Menyimpan detail antarmuka fisik dari setiap \textit{node}. Tabel ini memiliki relasi \textit{one-to-many} dengan tabel \textbf{nodes} dan menerapkan aturan \textit{cascade delete}. Data yang disimpan meliputi kapasitas \textit{bandwidth} (\texttt{ifSpeed}), level sinyal optik (\texttt{opticalTx/Rx}), dan kalkulasi trafik rata-rata per jam.
+    \item \textbf{connections:} Tabel ini memetakan hubungan fisik antar perangkat. Relasi dibentuk dengan menghubungkan sepasang perangkat (\texttt{deviceA}, \texttt{deviceB}) melalui antarmuka spesifik (\texttt{interfaceA}, \texttt{interfaceB}). Tabel ini juga menyimpan jalur logis yang melewati titik perantara (\textit{waypoints}) dalam format JSON.
+    \item \textbf{waypoints:} Merepresentasikan titik pasif dalam jaringan, seperti ODP (\textit{Optical Distribution Point}) atau titik penyambungan (\textit{joint closure}), yang digunakan untuk menggambar jalur kabel pada peta.
+\end{enumerate}
+
+\paragraph{2. Entitas Monitoring dan Histori (Time-Series)}
+Untuk keperluan analisis tren dan audit, sistem memisahkan data historis dari data operasional:
+\begin{enumerate}[label=\alph*.]
+    \item \textbf{trafficHistory \& nodeResourceHistory:} Kedua tabel ini menyimpan rekam jejak performa jaringan dari waktu ke waktu. \textbf{trafficHistory} mencatat trafik masuk/keluar pada antarmuka, sedangkan \textbf{nodeResourceHistory} mencatat penggunaan CPU dan RAM perangkat. Tabel ini diindeks berdasarkan waktu (\textit{timestamp}) untuk mempercepat proses \textit{query} analitik.
+    \item \textbf{nodeChangeLogs \& interfaceChangeLogs:} Berfungsi sebagai tabel audit untuk melacak perubahan status (misalnya: dari \textit{Up} ke \textit{Down}) atau fluktuasi sinyal optik yang signifikan. Setiap perubahan dicatat beserta tipe perubahannya (\texttt{changeType}) untuk keperluan \textit{troubleshooting}.
+\end{enumerate}
+
+\paragraph{3. Entitas Manajemen Logis (VLAN dan Pengguna)}
+Kelompok ini menangani konfigurasi logis dan akses sistem:
+\begin{enumerate}[label=\alph*.]
+    \item \textbf{vlans \& vlanInterfaces:} Tabel \textbf{vlans} mendefinisikan ID dan nama VLAN global. Tabel asosiasi \textbf{vlanInterfaces} memetakan hubungan \textit{many-to-many} antara VLAN, \textit{nodes}, dan \textit{interfaces}, mencatat apakah VLAN tersebut berstatus \textit{tagged} atau \textit{untagged} pada antarmuka tertentu.
+    \item \textbf{users:} Tabel otentikasi yang menyimpan kredensial administrator untuk akses ke dasbor sistem.
+\end{enumerate}
+
+\paragraph{4. Integritas Relasi Antar Entitas}
+Hubungan antar tabel dirancang untuk menjaga konsistensi data topologi:
+\begin{enumerate}[label=\alph*.]
+    \item \textbf{Relasi Nodes - Interfaces:} Menggunakan relasi \textit{One-to-Many} dimana satu perangkat memiliki banyak antarmuka. Jika \textit{node} dihapus, seluruh data antarmuka dan historinya akan terhapus otomatis (\textit{cascade delete}).
+    \item \textbf{Relasi Koneksi:} Tabel \textbf{connections} memiliki empat \textit{Foreign Key} sekaligus untuk memastikan validitas koneksi, yaitu ke \texttt{deviceA}, \texttt{interfaceA}, \texttt{deviceB}, dan \texttt{interfaceB}.
+    \item \textbf{Constraint Unik:} Untuk mencegah duplikasi data, diterapkan batasan unik komposit (misalnya: \texttt{nodeId + ifIndex} pada tabel \textit{interfaces} dan \texttt{number} pada tabel \textit{vlans}).
+\end{enumerate}

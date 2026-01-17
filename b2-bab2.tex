@@ -1,0 +1,630 @@
+\chapter{TINJAUAN PUSTAKA}
+
+\section{Landasan Teori}
+
+\subsection{Traffic Engineering}
+\textit{Traffic Engineering} (TE) adalah disiplin rekayasa jaringan yang berfokus pada pengukuran, pemodelan, karakterisasi, dan kontrol lalu lintas internet untuk mengoptimalkan kinerja jaringan. Tujuan utama TE adalah meminimalkan kongesti dan meningkatkan pemanfaatan sumber daya melalui penyeimbangan beban trafik (\textit{load balancing}) \cite{marouani2024}.
+
+TE modern membutuhkan kemampuan untuk menangani pola trafik yang dinamis dan beragam, di mana pendekatan konvensional berbasis algoritma statis seperti jalur terpendek (Dijkstra) seringkali tidak mampu beradaptasi dengan kondisi jaringan yang berubah secara real-time. Oleh karena itu, pendekatan berbasis kecerdasan buatan semakin diperlukan untuk melakukan optimasi distribusi trafik secara adaptif dan efisien.
+
+Ilustrasi mengenai konsep ini dapat dilihat pada Gambar \ref{fig:traffic_engineering}. Gambar tersebut memperlihatkan skenario pengiriman data dari node \textit{Source} menuju \textit{Destination} yang memiliki berbagai opsi rute (Path 1 hingga Path 4). Dalam pendekatan tradisional, rute mungkin terpaku pada jalur fisik terpendek (misalnya Path 2). Namun, dengan penerapan \textit{Traffic Engineering}, sistem dapat mengevaluasi kondisi beban pada setiap node perantara ($r2, r6, r3$) dan secara dinamis mengalihkan trafik ke jalur alternatif (seperti Path 1 atau Path 4) jika jalur utama mengalami kongesti, sehingga reliabilitas layanan tetap terjaga.
+
+%
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.7\textwidth]{images/te.png}
+    \caption{Ilustrasi Traffic Engineering dalam Jaringan}
+    \label{fig:traffic_engineering}
+\end{figure}
+
+\subsection{Jaringan Layer 2 dan VLAN}
+Jaringan Layer 2 beroperasi pada lapisan \textit{Data Link} dalam model OSI, di mana perangkat \textit{switch} mengirimkan frame berdasarkan alamat MAC\@. Teknologi VLAN (\textit{Virtual Local Area Network}) memungkinkan segmentasi jaringan secara logis dalam satu infrastruktur fisik, meningkatkan keamanan dan efisiensi manajemen jaringan. Segmentasi VLAN terbukti dapat meningkatkan performa jaringan dengan membagi \textit{broadcast domain} yang besar menjadi domain-domain yang lebih kecil dan terkelola \cite{warse2025vlan}.
+
+Visualisasi arsitektur ini dapat dilihat pada Gambar \ref{fig:layer2_vlan}. Gambar tersebut mengilustrasikan bagaimana \textit{Layer 2 Switch} memisahkan perangkat pengguna ke dalam entitas logis yang berbeda (VLAN 2 dan VLAN 3) meskipun terhubung secara fisik pada perangkat yang sama. Selain itu, diperlihatkan pula penggunaan \textit{Trunk Link} (standar IEEE 802.1Q) yang menghubungkan switch ke router, memungkinkan satu jalur fisik membawa lalu lintas dari berbagai VLAN secara efisien.
+
+Pada lingkungan ISP yang menjadi studi kasus, penerapan infrastruktur \textit{switching} Layer 2 dilakukan dengan pendekatan unik untuk mengatasi keterbatasan \textit{Spanning Tree Protocol} (STP). Secara teoritis, mekanisme STP pada Layer 2 akan memblokir jalur redundan untuk mencegah \textit{looping}, yang mengakibatkan tautan cadangan tidak termanfaatkan (\textit{underutilized}) \cite{rashid2024performance, aruba2025campus}. Demi memaksimalkan utilitas jaringan, administrator memilih untuk melakukan konfigurasi manual (\textit{manual VLAN steering}) dan meminimalisir penggunaan STP, sehingga seluruh jalur fisik dapat digunakan secara aktif.
+
+Namun, strategi manual tanpa proteksi otomatis ini membuat optimasi jalur menjadi jauh lebih kompleks dan berisiko dibandingkan jaringan standar \cite{ahmad2020intervlan}. Ketiadaan mekanisme otomatis menuntut administrator untuk memiliki visibilitas \textit{real-time} terhadap kondisi kesehatan setiap \textit{node} dan \textit{link} agar dapat memindahkan jalur trafik tanpa menyebabkan kongesti atau gangguan layanan. Oleh karena itu, diperlukan sistem cerdas yang mampu membantu administrator memprediksi kualitas jalur dan memberikan rekomendasi distribusi trafik yang optimal berdasarkan data metrik perangkat yang akurat \cite{alhachem2025}.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.7\textwidth]{images/vlan.png}
+    \caption{Arsitektur Jaringan Layer 2 dengan VLAN}
+    \label{fig:layer2_vlan}
+\end{figure}
+
+\subsection{Kriteria Evaluasi Kualitas Jalur}
+
+Dalam penelitian ini, kualitas jalur jaringan dievaluasi berdasarkan dua kategori utama kriteria: kriteria tingkat node dan kriteria tingkat edge. Pendekatan dual-level ini memastikan evaluasi yang komprehensif dengan mempertimbangkan baik kemampuan perangkat maupun kualitas koneksi \cite{joint_node_edge_optimization, holistic_network_metrics}.
+
+\subsubsection{Kriteria Tingkat Node}
+
+Kriteria tingkat node mengevaluasi kapasitas dan kondisi operasional dari perangkat jaringan (switch/router) yang dilalui oleh sebuah jalur. Berdasarkan literatur resource-aware routing \cite{resource_aware_sdn, node_capacity_routing}, terdapat 6 kriteria yang dipilih dengan pertimbangan sebagai berikut:
+
+\begin{enumerate}
+ \item \textbf{CPU Score} dipilih karena utilisasi CPU yang tinggi pada node dapat menyebabkan keterlambatan pemrosesan paket dan bahkan packet loss ketika buffer overflow terjadi \cite{cpu_aware_routing}. Node dengan CPU Score tinggi (utilisasi rendah) menunjukkan ketersediaan processing power yang cukup untuk menangani trafik tambahan tanpa degradasi performa, sehingga jalur yang melewati node tersebut lebih reliable untuk routing intensif.
+
+\item \textbf{RAM Score} menjadi indikator penting karena memory yang tersedia pada node menentukan kapasitas buffering untuk paket yang menunggu diproses dan state management untuk flow table dalam jaringan SDN \cite{node_capacity_routing}. Ketika RAM hampir penuh, node akan mulai melakukan packet dropping untuk mencegah crash sistem, sehingga jalur yang melewati node dengan RAM Score tinggi memiliki risiko packet loss yang lebih rendah.
+
+\item \textbf{Traffic In} mengukur volume trafik masuk yang sedang ditangani oleh node, memberikan gambaran real-time tentang beban kerja aktual perangkat \cite{utilization_based_te}. Node dengan Traffic In yang tinggi mengindikasikan kongesti potensial, dimana penambahan trafik baru dapat memperburuk delay dan meningkatkan kemungkinan packet loss. Metrik ini penting untuk load balancing karena membantu sistem menghindari node yang sudah overloaded.
+
+\item \textbf{Traffic Out} melengkapi Traffic In dengan mengukur volume trafik keluar dari node, yang penting untuk mengidentifikasi bottleneck pada jalur egress \cite{adaptive_utilization_routing}. Ketidakseimbangan antara Traffic In dan Traffic Out dapat mengindikasikan masalah buffering atau pemrosesan internal node. Jalur yang melewati node dengan Traffic Out yang seimbang dan tidak terlalu tinggi cenderung memiliki throughput yang lebih stabil.
+
+\item \textbf{Utilization Score} merepresentasikan aggregate interface utilization yang menunjukkan seberapa sibuk node dalam menangani trafik secara keseluruhan di semua interface-nya \cite{interface_speed_impact}. Metrik ini memberikan pandangan holistik tentang tingkat kesibukan node, berbeda dengan Traffic In/Out yang hanya melihat volume total. Node dengan Utilization Score rendah memiliki kapasitas cadangan yang lebih besar untuk menangani spike trafik mendadak tanpa degradasi QoS.
+
+\item \textbf{Status Score} adalah binary indicator yang sangat kritis untuk failure-aware routing, dimana nilai 1 menunjukkan node operasional (up) dan 0 menunjukkan node down atau unreachable \cite{failure_aware_te}. Kriteria ini memastikan bahwa jalur yang direkomendasikan hanya melewati node yang aktif dan dapat dijangkau, mencegah routing failure yang dapat menyebabkan complete path loss. Dalam konteks real-time network monitoring, Status Score harus diverifikasi secara berkelanjutan untuk mendeteksi failure sesegera mungkin.
+\end{enumerate}
+
+
+\subsubsection{Kriteria Tingkat Edge}
+
+Kriteria tingkat edge mengevaluasi karakteristik koneksi fisik atau logis antar perangkat. Mengikuti framework multi-constraint routing \cite{te_multiconstraint}, kriteria yang dipilih meliputi:
+
+\begin{enumerate}
+ \item \textbf{Optical Link Quality Score} dipilih karena kualitas sinyal optik pada physical layer merupakan indikator fundamental dari kesehatan link fiber optic \cite{optical_signal_quality}. Parameter seperti OSNR (Optical Signal-to-Noise Ratio), received optical power (dBm), Q-factor, dan chromatic dispersion menentukan seberapa baik sinyal cahaya dapat dibedakan dari noise sebelum proses decoding. Degradasi optical quality yang disebabkan oleh attenuasi fiber, dispersion, atau interferensi optik dapat menyebabkan peningkatan error rate pada layer yang lebih tinggi, sehingga link dengan optical quality tinggi lebih reliable untuk transmisi data jarak jauh.
+
+\item \textbf{Error Rate Score} menjadi metrik penting karena mengukur tingkat kesalahan bit atau paket setelah proses photodetection, analog-to-digital conversion, dan forward error correction (FEC) pada data link layer \cite{ber_monitoring}. BER (Bit Error Rate) atau PER (Packet Error Rate) yang tinggi mengindikasikan bahwa meskipun sinyal optik mungkin baik, terdapat masalah pada transceiver atau proses decoding yang menyebabkan corrupted data. Link dengan Error Rate Score tinggi (error rate rendah) memastikan integritas data yang lebih baik dan mengurangi kebutuhan retransmission yang dapat meningkatkan latency dan menurunkan throughput efektif.
+
+\item \textbf{Packet Loss Score} dipilih untuk mengevaluasi paket yang hilang atau di-drop pada network layer, yang dapat terjadi karena congestion, buffer overflow, atau TTL expiry \cite{packet_loss_detection}. Berbeda dengan Error Rate yang mengukur corruption, Packet Loss mengukur paket yang benar-benar tidak sampai ke tujuan. Bahkan dengan optical quality baik dan error rate rendah, packet loss dapat terjadi saat switch/router mengalami congestion dan harus melakukan selective dropping. Link dengan Packet Loss Score tinggi (packet loss rendah) sangat penting untuk aplikasi real-time seperti VoIP atau video streaming yang sensitif terhadap packet loss.
+
+\item \textbf{Bandwidth Utilization} mengukur rata-rata utilisasi bandwidth pada kedua arah link (bidirectional average), memberikan gambaran tentang seberapa banyak kapasitas link yang sudah terpakai \cite{bandwidth_aware_te}. Link dengan utilisasi bandwidth tinggi memiliki kapasitas tersisa yang terbatas untuk menampung trafik tambahan, sehingga rentan terhadap kongesti ketika terjadi traffic spike. Metrik ini krusial untuk load balancing karena membantu sistem mendistribusikan trafik secara merata dan mencegah oversubscription pada link tertentu yang dapat menyebabkan performance degradation.
+
+\item \textbf{Interface Speed} merepresentasikan kapasitas maksimum interface yang menentukan throughput ceiling dari link \cite{interface_speed_impact}. Link dengan interface speed tinggi (misalnya 100 Gbps vs 10 Gbps) memiliki headroom yang lebih besar untuk menangani traffic burst dan memberikan margin safety terhadap future growth. Dalam traffic engineering, memilih jalur dengan interface speed tinggi penting untuk memastikan bahwa link tidak menjadi bottleneck ketika demand meningkat, terutama untuk aplikasi bandwidth-intensive seperti backup data atau content distribution.
+
+\item \textbf{Distance} mengukur jarak fisik atau logis antara node yang mempengaruhi propagation delay \cite{geographic_routing}. Link dengan jarak yang lebih pendek umumnya memiliki latency yang lebih rendah karena waktu propagasi sinyal cahaya dalam fiber berbanding lurus dengan jarak. Untuk aplikasi latency-sensitive seperti financial trading atau online gaming, meminimalkan total distance pada jalur routing sangat penting. Selain itu, jarak yang lebih panjang juga meningkatkan risiko degradasi sinyal optik yang memerlukan amplifikasi atau regenerasi sinyal.
+
+\item \textbf{Status} adalah binary indicator yang menunjukkan link operational state (up/down) dan sangat kritis untuk memastikan connectivity \cite{link_state_routing}. Link dengan status down atau flapping (sering berganti antara up dan down) harus dihindari karena dapat menyebabkan routing instability dan packet loss. Dalam konteks dynamic traffic engineering, Status link harus dimonitor secara real-time untuk mendeteksi link failure sesegera mungkin dan trigger rerouting ke jalur alternatif untuk mempertahankan service availability.
+
+\end{enumerate}
+
+Skor komposit edge dihitung sebagai \cite{qos_composite_metric, routing_multiple_optimality}:
+\begin{equation}
+    S_{edge} = \sum_{j=1}^{7} w_j^{edge} \cdot g_j^{edge}
+\end{equation}
+\noindent dengan:
+\begin{itemize}[label={}, leftmargin=1.5cm, labelsep=0.5cm, noitemsep]
+    \item[$S_{edge}$] : Skor komposit kualitas edge (link)
+    \item[$w_j^{edge}$] : Bobot prioritas kriteria edge ke-$j$ (dari AHP)
+    \item[$g_j^{edge}$] : Nilai fitur edge ke-$j$ yang telah dinormalisasi
+\end{itemize}
+
+\paragraph{Perbedaan Optical Quality, Error Rate, dan Packet Loss}
+Ketiga metrik ini saling melengkapi dalam mengevaluasi kualitas koneksi pada layer yang berbeda:
+
+\begin{enumerate}
+    \item \textbf{Optical Link Quality} (Physical Layer): Mengukur kualitas sinyal cahaya pada fiber optic sebelum proses decoding. Parameter seperti OSNR (Optical Signal-to-Noise Ratio), received optical power (dBm), Q-factor, dan chromatic dispersion mengindikasikan seberapa baik sinyal optik dapat dibedakan dari noise \cite{optical_signal_quality, osnr_monitoring}. Degradasi optical quality dapat disebabkan oleh attenuasi fiber, dispersion, atau interferensi optik.
+
+    \item \textbf{Error Rate} (Data Link Layer): Mengukur tingkat kesalahan bit atau paket setelah proses photodetection, analog-to-digital conversion, dan forward error correction (FEC). BER atau PER menunjukkan berapa banyak bit/paket yang corrupt setelah decoding \cite{ber_per_optical, ber_monitoring}. Bahkan dengan optical quality yang baik, error rate bisa tinggi jika ada masalah pada transceiver atau proses decoding.
+
+    \item \textbf{Packet Loss Rate} (Network Layer): Mengukur paket yang hilang atau di-drop karena congestion, buffer overflow, atau TTL expiry, bukan karena corruption \cite{packet_loss_detection}. Packet loss dapat terjadi meskipun optical quality baik dan error rate rendah, terutama saat terjadi congestion pada switch/router.
+\end{enumerate}
+
+Kombinasi ketiga metrik ini memberikan gambaran holistik tentang health dari sebuah link, dari physical layer hingga network layer \cite{holistic_network_metrics}. Integrasi multiple edge metrics ini mengikuti paradigma multi-criteria path selection yang telah terbukti efektif dalam traffic engineering modern \cite{routing_multiple_optimality, madm_heuristic_routing, te_multiconstraint, sdn_multiconstraint_routing}.
+
+Pendekatan weighted composite scoring yang mengintegrasikan kriteria node dan edge ini telah terbukti efektif dalam various QoS routing scenarios \cite{qos_composite_metric, weighted_composite_routing, madm_heuristic_routing, routing_multiple_optimality}.
+
+
+\subsection{Analytic Hierarchy Process (AHP)}
+
+\textit{Analytic Hierarchy Process} (AHP) adalah metode pengambilan keputusan multikriteria yang dikembangkan oleh Thomas L. Saaty untuk menangani masalah kompleks dengan berbagai kriteria bertingkat kepentingan berbeda \cite{saaty2008}. Dalam penelitian ini, AHP berfungsi sebagai \textbf{mekanisme penentuan bobot prioritas fitur} berdasarkan penilaian pakar jaringan PT Lare Osing Ndo. Bobot hasil AHP kemudian diintegrasikan ke dalam perhitungan label kualitas jalur sebagai target pelatihan model GAT, memastikan model mempelajari preferensi operasional yang valid \cite{khan2020}.
+
+\subsubsection{Prinsip Dasar AHP}
+AHP mengandalkan tiga prinsip fundamental:
+\begin{enumerate}
+    \item \textbf{Decomposition}: Pemecahan masalah kompleks menjadi struktur hierarki bertingkat yang terdiri dari tujuan utama, kriteria evaluasi, dan sub-kriteria yang terukur.
+    \item \textbf{Comparative Judgement}: Penilaian kepentingan relatif antar elemen melalui perbandingan berpasangan (\textit{pairwise comparison}) menggunakan skala Saaty.
+    \item \textbf{Logical Consistency}: Verifikasi konsistensi penilaian melalui pengujian Consistency Ratio (CR) untuk memastikan reliabilitas hasil.
+\end{enumerate}
+
+\subsubsection{Struktur Hierarki AHP}
+Hierarki AHP dalam penelitian ini disusun untuk mengonversi preferensi subjektif manajemen jaringan menjadi bobot kuantitatif. Struktur terdiri dari tiga tingkat seperti diilustrasikan pada Gambar \ref{fig:ahp_hierarchy}. Hasil akhir proses ini adalah dua vektor bobot: $\mathbf{w}_{node} \in \mathbb{R}^6$ dan $\mathbf{w}_{edge} \in \mathbb{R}^7$.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.9\textwidth]{images/hirarki.png}
+    \caption{Struktur Hierarki AHP untuk Penentuan Bobot Parameter}
+    \label{fig:ahp_hierarchy}
+\end{figure}
+
+\subsubsection{Tahapan Metode AHP}
+Implementasi AHP meliputi lima tahapan sistematis yang dijelaskan berikut ini:
+
+\paragraph{1. Penyusunan Matriks Perbandingan Berpasangan}
+Matriks perbandingan disusun dengan membandingkan setiap pasangan kriteria berdasarkan skala Saaty \cite{saaty2008}. Matriks berukuran $n \times n$ ini bersifat resiprokal:
+
+\begin{equation}
+    \mathbf{A} = \begin{bmatrix}
+        1 & a_{12} & \cdots & a_{1n} \\
+        1/a_{12} & 1 & \cdots & a_{2n} \\
+        \vdots & \vdots & \ddots & \vdots \\
+        1/a_{1n} & 1/a_{2n} & \cdots & 1
+    \end{bmatrix}, \quad a_{ji} = \frac{1}{a_{ij}}
+\end{equation}
+\noindent dengan:
+\begin{itemize}[label={}, leftmargin=1.5cm, labelsep=0.5cm, noitemsep]
+    \item[$\mathbf{A}$] : Matriks perbandingan berpasangan AHP
+    \item[$a_{ij}$] : Nilai perbandingan kepentingan kriteria $i$ terhadap kriteria $j$
+    \item[$n$] : Jumlah kriteria yang dibandingkan
+\end{itemize}
+
+Skala penilaian mengikuti standar Saaty seperti ditunjukkan Tabel \ref{tab:saaty_scale}.
+
+\begin{table}[H]
+\centering
+\caption{Skala Perbandingan Berpasangan Saaty}
+\label{tab:saaty_scale}
+\begin{tabular}{|c|l|}
+\hline
+\textbf{Nilai} & \textbf{Interpretasi} \\
+\hline
+1 & Kedua elemen sama pentingnya \\
+3 & Elemen pertama sedikit lebih penting \\
+5 & Elemen pertama lebih penting \\
+7 & Elemen pertama sangat lebih penting \\
+9 & Elemen pertama mutlak lebih penting \\
+2, 4, 6, 8 & Nilai antara untuk kompromi \\
+\hline
+\end{tabular}
+\end{table}
+
+\paragraph{2. Normalisasi Matriks Perbandingan}
+Setiap kolom matriks dinormalisasi dengan membagi setiap elemen terhadap total kolomnya \cite{saaty2008, khan2020}:
+
+\begin{equation}
+    T_j = \sum_{i=1}^{n} a_{ij}, \quad n_{ij} = \frac{a_{ij}}{T_j}
+\end{equation}
+\noindent dengan:
+\begin{itemize}[label={}, leftmargin=1.5cm, labelsep=0.5cm, noitemsep]
+    \item[$T_j$] : Total jumlah nilai pada kolom $j$
+    \item[$n_{ij}$] : Nilai elemen matriks yang telah dinormalisasi
+\end{itemize}
+
+\paragraph{3. Perhitungan Vektor Prioritas dan Bobot}
+Vektor prioritas diperoleh dari rata-rata baris matriks ternormalisasi \cite{saaty2008, saaty2003}:
+
+\begin{equation}
+    PV_i = \sum_{j=1}^{n} n_{ij}, \quad w_i = \frac{PV_i}{n}
+\end{equation}
+\noindent dengan:
+\begin{itemize}[label={}, leftmargin=1.5cm, labelsep=0.5cm, noitemsep]
+    \item[$PV_i$] : Nilai prioritas (jumlah baris ternormalisasi)
+    \item[$w_i$] : Bobot prioritas akhir untuk kriteria $i$
+\end{itemize}
+
+\paragraph{4. Uji Konsistensi}
+
+Langkah pertama dalam uji konsistensi adalah menghitung nilai eigen maksimum ($\lambda_{max}$) yang diperoleh dari rata-rata rasio antara vektor konsistensi ($CV$) dengan bobot prioritas ($w$) \cite{saaty2003}:
+
+\begin{equation}
+    \lambda_{max} = \frac{1}{n} \sum_{i=1}^{n} \frac{CV_i}{w_i}
+\end{equation}
+\noindent dengan:
+\begin{itemize}[label={}, leftmargin=1.5cm, labelsep=0.5cm, noitemsep]
+    \item[$\lambda_{max}$] : Nilai eigen maksimum dari matriks perbandingan
+    \item[$CV_i$] : Elemen vektor konsistensi baris ke-$i$ (hasil perkalian matriks dengan bobot)
+    \item[$w_i$] : Bobot prioritas kriteria ke-$i$
+    \item[$n$] : Jumlah kriteria (orde matriks)
+\end{itemize}
+
+Selanjutnya, dihitung nilai \textit{Consistency Index} (CI) untuk mengukur penyimpangan konsistensi data \cite{saaty2008}:
+
+\begin{equation}
+    CI = \frac{\lambda_{max} - n}{n - 1}
+\end{equation}
+\noindent dengan:
+\begin{itemize}[label={}, leftmargin=1.5cm, labelsep=0.5cm, noitemsep]
+    \item[$CI$] : \textit{Consistency Index}
+    \item[$\lambda_{max}$] : Nilai eigen maksimum
+    \item[$n$] : Jumlah elemen atau kriteria yang dibandingkan
+\end{itemize}
+
+Terakhir, rasio konsistensi atau \textit{Consistency Ratio} (CR) dihitung dengan membandingkan nilai CI terhadap \textit{Random Index} (RI) \cite{saaty2008, bose2024}:
+
+\begin{equation}
+    CR = \frac{CI}{RI}
+\end{equation}
+\noindent dengan:
+\begin{itemize}[label={}, leftmargin=1.5cm, labelsep=0.5cm, noitemsep]
+    \item[$CR$] : \textit{Consistency Ratio}
+    \item[$RI$] : \textit{Random Consistency Index}
+\end{itemize}
+
+Nilai referensi untuk \textit{Random Index} (RI) bergantung pada jumlah kriteria ($n$) yang digunakan, seperti yang disajikan pada Tabel \ref{tab:ri_index}.
+
+\begin{table}[H]
+\centering
+\caption{Nilai Random Index (RI)}
+\label{tab:ri_index}
+\begin{tabular}{|c|c|c|c|c|c|c|c|c|c|c|}
+\hline
+\textbf{n} & 1 & 2 & 3 & 4 & 5 & 6 & 7 & 8 & 9 & 10 \\
+\hline
+\textbf{RI} & 0 & 0 & 0{,}58 & 0{,}90 & 1{,}12 & 1{,}24 & 1{,}32 & 1{,}41 & 1{,}45 & 1{,}49 \\
+\hline
+\end{tabular}
+\end{table}
+
+Suatu matriks perbandingan dinyatakan konsisten dan dapat diterima jika nilai $CR \leq 0{,}1$. Jika nilai $CR > 0{,}1$, maka penilaian perbandingan berpasangan perlu diperbaiki ulang.
+
+\paragraph{5. Output Bobot AHP}
+Tahap ini menghasilkan vektor bobot final $\mathbf{w}_{node}$ dan $\mathbf{w}_{edge}$ yang siap diintegrasikan ke dalam perhitungan skor kualitas jalur.
+
+\subsection{Graph Attention Network (GAT)}
+
+\textit{Graph Attention Network} (GAT) merupakan evolusi dari \textit{Graph Neural Networks} (GNN) yang mengintegrasikan mekanisme \textit{masked self-attention} untuk mengatasi keterbatasan pendekatan berbasis graf konvensional \cite{velickovic2017}. GAT memungkinkan model untuk "memfokuskan perhatian" pada jalur dengan kualitas superior dan mengurangi pengaruh jalur yang mengalami degradasi \cite{kato2024}.
+%
+
+\subsubsection{Representasi Graf Jaringan}
+
+Topologi jaringan dimodelkan sebagai graf tidak berarah $\mathcal{G} = (\mathcal{V}, \mathcal{E})$. Setiap node $v_i \in \mathcal{V}$ memiliki vektor fitur $\vec{h}_i$, sementara setiap edge $e_{ij} \in \mathcal{E}$ memiliki atribut $\vec{f}_{ij}$.
+
+\paragraph{Struktur Konektivitas Graf}
+Secara matematis, konektivitas antar node direpresentasikan melalui matriks adjacency $\mathbf{A}$ \cite{kipf2016, velickovic2017}. Namun, dalam komputasi efisien untuk graf yang jarang (\textit{sparse}), representasi ini sering diimplementasikan dalam bentuk daftar sisi (\textit{edge list}) atau format koordinat (COO) untuk menghemat memori. Himpunan tetangga node $i$ didefinisikan sebagai:
+
+\begin{equation}
+    \mathcal{N}_i = \{v_j \in \mathcal{V} : A_{ij} = 1\}
+\end{equation}
+\noindent dengan:
+\begin{itemize}[label={}, leftmargin=1.5cm, labelsep=0.5cm, noitemsep]
+    \item[$\mathcal{N}_i$] : Himpunan node tetangga yang terhubung langsung ke node $i$
+    \item[$A_{ij}$] : Elemen matriks adjacency ($1$ jika terhubung, $0$ jika tidak)
+\end{itemize}
+
+\paragraph{Integrasi Fitur Edge dalam GAT}
+Penelitian ini mengadopsi strategi \textbf{Edge Feature Concatenation} \cite{kato2024, velickovic2017}, dimana fitur edge digabungkan dengan fitur node dalam perhitungan skor attention:
+
+\begin{equation}
+    s_{ij} = \text{LeakyReLU}\left(\vec{a}^T [\mathbf{W}\vec{h}_i \, \| \, \mathbf{W}\vec{h}_j \, \| \, \mathbf{W}_e\vec{f}_{ij}]\right)
+\end{equation}
+\noindent dengan:
+\begin{itemize}[label={}, leftmargin=1.5cm, labelsep=0.5cm, noitemsep]
+    \item[$s_{ij}$] : Skor attention awal yang melibatkan fitur edge
+    \item[$\vec{a}$] : Vektor parameter weight vector untuk mekanisme attention
+    \item[$\mathbf{W}, \mathbf{W}_e$] : Matriks transformasi linear untuk fitur node dan edge
+    \item[$\vec{h}, \vec{f}$] : Vektor fitur node dan vektor fitur edge
+    \item[$\|$] : Operasi concatenation (penggabungan)
+\end{itemize}
+
+\subsubsection{Tahapan Komputasi GAT}
+
+\paragraph{1. Transformasi Linear Fitur Input}
+Fitur input setiap node ditransformasi ke ruang fitur yang lebih ekspresif \cite{velickovic2017, kipf2016}:
+\begin{equation}
+    \vec{z}_i = \mathbf{W} \vec{h}_i
+\end{equation}
+\noindent dengan:
+\begin{itemize}[label={}, leftmargin=1.5cm, labelsep=0.5cm, noitemsep]
+    \item[$\vec{z}_i$] : Fitur node $i$ setelah transformasi linear
+    \item[$\mathbf{W}$] : Matriks bobot yang dipelajari (learnable weight matrix)
+\end{itemize}
+
+\paragraph{2. Komputasi Skor Attention Mentah}
+Kepentingan relatif node tetangga $j$ terhadap node $i$ dihitung menggunakan mekanisme attention \cite{velickovic2017}:
+\begin{equation}
+    e_{ij} = \text{LeakyReLU}\left(\vec{a}^T [\vec{z}_i \, \| \, \vec{z}_j]\right)
+\end{equation}
+\noindent dengan:
+\begin{itemize}[label={}, leftmargin=1.5cm, labelsep=0.5cm, noitemsep]
+    \item[$e_{ij}$] : Koefisien attention mentah (belum dinormalisasi)
+\end{itemize}
+
+Fungsi LeakyReLU didefinisikan sebagai \cite{velickovic2017}:
+\begin{equation}
+    \text{LeakyReLU}(x) = \begin{cases}
+        x & \text{jika } x \geq 0 \\
+        \lambda x & \text{jika } x < 0
+    \end{cases}
+\end{equation}
+\noindent dengan:
+\begin{itemize}[label={}, leftmargin=1.5cm, labelsep=0.5cm, noitemsep]
+    \item[$\lambda$] : Slope untuk nilai negatif (biasanya 0.01 - 0.2)
+\end{itemize}
+
+\paragraph{3. Normalisasi dengan Softmax}
+Skor attention mentah dinormalisasi menjadi distribusi probabilitas \cite{velickovic2017}:
+\begin{equation}
+    \alpha_{ij} = \text{softmax}_j(e_{ij}) = \frac{\exp(e_{ij})}{\sum_{k \in \mathcal{N}_i \cup \{i\}} \exp(e_{ik})}
+\end{equation}
+\noindent dengan:
+\begin{itemize}[label={}, leftmargin=1.5cm, labelsep=0.5cm, noitemsep]
+    \item[$\alpha_{ij}$] : Koefisien attention ternormalisasi (tingkat kepentingan node $j$ bagi $i$)
+\end{itemize}
+
+\paragraph{4. Agregasi Fitur dengan Weighted Sum}
+Informasi dari node tetangga diagregasi menggunakan weighted sum \cite{velickovic2017, kipf2016}:
+\begin{equation}
+    \vec{h'}_i = \sigma\left(\sum_{j \in \mathcal{N}_i \cup \{i\}} \alpha_{ij} \vec{z}_j\right)
+\end{equation}
+\noindent dengan:
+\begin{itemize}[label={}, leftmargin=1.5cm, labelsep=0.5cm, noitemsep]
+    \item[$\vec{h'}_i$] : Fitur output node $i$
+    \item[$\sigma$] : Fungsi aktivasi non-linear (misalnya ELU)
+\end{itemize}
+
+\paragraph{5. Multi-Head Attention}
+Untuk menstabilkan proses pembelajaran dan menangkap pola yang beragam, GAT menggunakan $K$ mekanisme atensi independen. Pada lapisan tersembunyi (\textit{hidden layer}), output dari $K$ heads digabungkan melalui konkatenasi \cite{velickovic2017}:
+\begin{equation}
+    \vec{h'}_i = \Bigg\|_{k=1}^{K} \sigma\left(\sum_{j \in \mathcal{N}_i \cup \{i\}} \alpha_{ij}^k \mathbf{W}^k\vec{h}_j\right)
+\end{equation}
+
+Sedangkan untuk lapisan output (prediksi final), digunakan mekanisme perata-rataan (\textit{averaging}) untuk menghasilkan transisi fitur yang lebih halus \cite{velickovic2017}:
+\begin{equation}
+    \vec{h'}_i = \sigma\left(\frac{1}{K}\sum_{k=1}^{K} \sum_{j \in \mathcal{N}_i \cup \{i\}} \alpha_{ij}^k \mathbf{W}^k\vec{h}_j\right)
+\end{equation}
+
+\noindent dengan:
+\begin{itemize}[label={}, leftmargin=1.5cm, labelsep=0.5cm, noitemsep]
+    \item[$\vec{h'}_i$] : Vektor fitur output node $i$ setelah agregasi multi-head
+    \item[$K$] : Jumlah total \textit{attention heads} (mekanisme atensi independen)
+    \item[$\|$] : Operasi konkatenasi (penggabungan vektor)
+    \item[$\sigma$] : Fungsi aktivasi non-linear (misalnya ELU atau Softmax)
+    \item[$\alpha_{ij}^k$] : Koefisien atensi ternormalisasi yang dihitung oleh head ke-$k$
+    \item[$\mathbf{W}^k$] : Matriks bobot transformasi linear spesifik untuk head ke-$k$
+    \item[$\vec{h}_j$] : Vektor fitur input dari node tetangga $j$
+\end{itemize}
+
+
+\subsubsection{Pembelajaran dan Optimasi Parameter}
+Berbeda dengan metode AHP yang bobotnya ditentukan secara statis oleh pakar, parameter dalam model GAT ($\mathbf{W}, \vec{a}$) dipelajari secara iteratif dari data melalui proses \textit{Supervised Learning}. Tujuan dari proses pembelajaran ini adalah meminimalkan fungsi kerugian (\textit{Loss Function}) yang mengukur selisih antara prediksi model dengan nilai target yang diharapkan.
+
+\textbf{1. Fungsi Kerugian (Loss Function)} \\
+Dalam konteks regresi untuk memprediksi skor kualitas jalur, fungsi kerugian yang umum digunakan adalah \textit{Mean Squared Error} (MSE) \cite{almasan2022, lu2025}. Fungsi ini menghitung rata-rata kuadrat kesalahan antara nilai prediksi ($\hat{y}$) dan nilai aktual ($y$):
+\begin{equation}
+    \mathcal{L}(\theta) = \frac{1}{N} \sum_{i=1}^{N} (\hat{y}_i - y_i)^2
+\end{equation}
+\noindent dengan:
+\begin{itemize}[label={}, leftmargin=1.5cm, labelsep=0.5cm, noitemsep]
+    \item[$\mathcal{L}$] : Nilai total kerugian
+    \item[$\theta$] : Himpunan seluruh parameter model ($\mathbf{W}, \vec{a}$, dll)
+    \item[$N$] : Jumlah sampel data latih
+\end{itemize}
+
+\textbf{2. Backpropagation dan Gradient Descent} \\
+Untuk memperbarui parameter $\theta$ agar nilai loss $\mathcal{L}$ semakin kecil, digunakan algoritma \textit{Backpropagation} \cite{kipf2016}. Algoritma ini menghitung gradien (turunan parsial) dari fungsi loss terhadap setiap parameter bobot menggunakan aturan rantai (\textit{chain rule}):
+\begin{equation}
+    \nabla_\theta \mathcal{L} = \frac{\partial \mathcal{L}}{\partial \theta}
+\end{equation}
+
+Setelah gradien diperoleh, parameter diperbarui menggunakan algoritma optimasi seperti \textit{Stochastic Gradient Descent} (SGD) atau Adam \cite{kipf2016}. Rumus dasar pembaruan bobot adalah:
+\begin{equation}
+    \theta_{t+1} = \theta_t - \eta \cdot \nabla_\theta \mathcal{L}
+\end{equation}
+\noindent dengan:
+\begin{itemize}[label={}, leftmargin=1.5cm, labelsep=0.5cm, noitemsep]
+    \item[$\theta_t$] : Nilai parameter pada iterasi ke-$t$
+    \item[$\eta$] : \textit{Learning rate} yang mengontrol seberapa besar langkah perubahan
+    \item[$\nabla_\theta \mathcal{L}$] : Arah gradien yang menunjukkan kenaikan error
+\end{itemize}
+
+\subsection{Integrasi AHP dengan GAT}
+
+Penelitian ini mengintegrasikan AHP dengan GAT melalui mekanisme \textit{Expert-Guided Feature Weighting}.
+
+Skor kualitas setiap komponen jaringan dihitung menggunakan weighted sum \cite{qos_composite_metric, weighted_composite_routing}:
+
+\begin{equation}
+    Q_{node}(v) = \sum_{k=1}^{6} w_k^{node} \cdot s_k(v)
+\end{equation}
+
+\begin{equation}
+    Q_{edge}(e) = \sum_{k=1}^{7} w_k^{edge} \cdot s_k(e)
+\end{equation}
+\noindent dengan:
+\begin{itemize}[label={}, leftmargin=1.5cm, labelsep=0.5cm, noitemsep]
+    \item[$Q_{node}(v)$] : Skor kualitas node $v$
+    \item[$Q_{edge}(e)$] : Skor kualitas edge $e$
+    \item[$s_k$] : Nilai parameter ke-$k$ yang telah dinormalisasi
+\end{itemize}
+
+\subsubsection{Perhitungan Skor Kualitas Jalur}
+Skor kualitas jalur secara keseluruhan dihitung dengan pendekatan weighted average yang dimodifikasi dengan penalti hop \cite{madm_heuristic_routing, routing_multiple_optimality}:
+
+\begin{equation}
+    Q_{path} = \left( \frac{\sum_{v \in P} Q_{node}(v) + \sum_{e \in P} Q_{edge}(e)}{|P|_{components}} \right) \times (1 - \text{Penalty}_{hop})
+\end{equation}
+\noindent dengan:
+\begin{itemize}[label={}, leftmargin=1.5cm, labelsep=0.5cm, noitemsep]
+    \item[$Q_{path}$] : Skor kualitas jalur keseluruhan
+    \item[$P$] : Himpunan node dan edge dalam jalur
+    \item[$|P|_{components}$] : Jumlah total komponen (node + edge) dalam jalur
+\end{itemize}
+
+Penalti hop didefinisikan sebagai \cite{latency_distance_routing}:
+\begin{equation}
+    \text{Penalty}_{hop} = \alpha \cdot \frac{h}{h_{max}}
+\end{equation}
+\noindent dengan:
+\begin{itemize}[label={}, leftmargin=1.5cm, labelsep=0.5cm, noitemsep]
+    \item[$\alpha$] : Koefisien sensitivitas penalti
+    \item[$h$] : Jumlah hop pada jalur saat ini
+    \item[$h_{max}$] : Jumlah hop maksimum dalam topologi jaringan
+\end{itemize}
+
+\subsubsection{Alur Kerja Integrasi AHP-GAT}
+Gambar \ref{fig:ahp_gat_integration} mengilustrasikan alur kerja lengkap integrasi AHP dengan GAT.
+
+\begin{figure}[H]
+    \centering
+    \resizebox{0.95\textwidth}{!}{%
+    \begin{tikzpicture}[
+        node distance=1.2cm and 1.5cm,
+        box/.style={
+            rectangle,
+            rounded corners,
+            draw=black!70,
+            minimum width=3.5cm,
+            minimum height=1cm,
+            align=center,
+            font=\small,
+            fill=white,
+            drop shadow
+        },
+        databox/.style={
+            box,
+            fill=blue!10
+        },
+        processbox/.style={
+            box,
+            fill=green!10
+        },
+        resultbox/.style={
+            box,
+            fill=orange!10
+        },
+        arrow/.style={
+            ->,
+            thick,
+            >=stealth,
+            color=black!70
+        },
+        labelstyle/.style={
+            font=\bfseries\small,
+            align=center
+        }
+    ]
+
+    % ===== STAGE 1: EXPERT WEIGHTING =====
+    \node[processbox] (expert) {Expert\\Judgment};
+    \node[processbox, below=of expert] (ahp) {\textbf{AHP Process}\\Pairwise Comparison\\Consistency Check};
+    \node[databox, below=of ahp] (weights) {Weight Vectors\\$\mathbf{w}_{node} \in \mathbb{R}^6$\\$\mathbf{w}_{edge} \in \mathbb{R}^7$};
+
+    % ===== STAGE 2: RULE-BASED LABELING =====
+    \node[databox, right=2cm of expert] (features) {Network Metrics\\Node Features\\Edge Features};
+    \node[processbox, below=of features] (scoring) {\textbf{Rule-Based Scoring}\\Weighted Sum\\Hop Penalty};
+    \node[databox, below=of scoring] (labels) {Ground Truth\\$Q_{path}$ Labels\\(Target Values)};
+
+    % ===== STAGE 3: GAT TRAINING =====
+    \node[processbox, right=2cm of features] (gat) {\textbf{GAT Training}\\Multi-Head Attention\\Graph Convolution\\MSE Loss};
+    \node[resultbox, below=of gat] (model) {Trained Model\\Path Quality\\Predictor};
+
+    % ===== STAGE 4: INFERENCE =====
+    \node[databox, right=1.5cm of gat] (newdata) {New Network\\State\\(Real-time)};
+    \node[resultbox, below=of newdata] (prediction) {Path Quality\\Prediction\\$\hat{Q}_{path}$};
+
+    % ===== ARROWS STAGE 1 =====
+    \draw[arrow] (expert) -- (ahp) node[midway, right, font=\scriptsize] {preferences};
+    \draw[arrow] (ahp) -- (weights) node[midway, right, font=\scriptsize] {validated};
+
+    % ===== ARROWS STAGE 2 =====
+    \draw[arrow] (weights) -- (scoring) node[midway, above, font=\scriptsize] {apply};
+    \draw[arrow] (features) -- (scoring) node[midway, right, font=\scriptsize] {input};
+    \draw[arrow] (scoring) -- (labels) node[midway, right, font=\scriptsize] {compute};
+
+    % ===== ARROWS STAGE 3 =====
+    \draw[arrow] (features) -- (gat) node[midway, above, font=\scriptsize] {features};
+    \draw[arrow] (labels) -- (gat) node[midway, above, font=\scriptsize] {targets};
+    \draw[arrow] (gat) -- (model) node[midway, right, font=\scriptsize] {optimize};
+
+    % ===== ARROWS STAGE 4 =====
+    \draw[arrow] (model) -- (prediction) node[midway, above, font=\scriptsize] {inference};
+    \draw[arrow] (newdata) -- (prediction) node[midway, right, font=\scriptsize] {input};
+
+    % ===== STAGE LABELS =====
+    \node[labelstyle, above=0.4cm of expert] {Stage 1\\Expert Weighting};
+    \node[labelstyle, above=0.4cm of features] {Stage 2\\Rule-Based Labeling};
+    \node[labelstyle, above=0.4cm of gat] {Stage 3\\Supervised Learning};
+    \node[labelstyle, above=0.4cm of newdata] {Stage 4\\Real-time Inference};
+
+    % ===== DASHED GROUPING BOXES =====
+    \node[draw=blue!50, dashed, rounded corners, fit=(expert)(ahp)(weights),
+          inner sep=0.3cm, label={[anchor=south, font=\scriptsize]below:AHP Module}] {};
+    \node[draw=green!50, dashed, rounded corners, fit=(features)(scoring)(labels),
+          inner sep=0.3cm, label={[anchor=south, font=\scriptsize]below:Labeling Module}] {};
+    \node[draw=orange!50, dashed, rounded corners, fit=(gat)(model),
+          inner sep=0.3cm, label={[anchor=south, font=\scriptsize]below:Learning Module}] {};
+    \node[draw=red!50, dashed, rounded corners, fit=(newdata)(prediction),
+          inner sep=0.3cm, label={[anchor=south, font=\scriptsize]below:Deployment Module}] {};
+
+    \end{tikzpicture}%
+    }
+    \caption{Alur Integrasi AHP dengan GAT dalam Sistem Rekomendasi Jalur}
+    \label{fig:ahp_gat_integration}
+\end{figure}
+
+Penjelasan detail setiap tahapan adalah sebagai berikut:
+
+\begin{enumerate}
+    \item \textbf{Expert Weighting}: Pakar jaringan melakukan penilaian AHP untuk menghasilkan vektor bobot $\mathbf{w}_{node}$ dan $\mathbf{w}_{edge}$.
+    \item \textbf{Rule-Based Labeling}: Sistem menghitung skor $Q_{path}$ sebagai ground truth sintetis.
+    \item \textbf{Supervised Learning}: Model GAT dilatih untuk meminimalkan loss Mean Squared Error (MSE) \cite{almasan2022, ye2025}:
+            \begin{equation}
+                \mathcal{L} = \frac{1}{N} \sum_{i=1}^{N} \left(Q_{pred}^{(i)} - Q_{target}^{(i)}\right)^2
+            \end{equation}
+        \noindent dengan:
+        \begin{itemize}[label={}, leftmargin=1.5cm, labelsep=0.5cm, noitemsep]
+            \item[$\mathcal{L}$] : Nilai Loss Function (MSE)
+            \item[$N$] : Jumlah sampel data training
+            \item[$Q_{pred}$] : Prediksi kualitas jalur dari model GAT
+            \item[$Q_{target}$] : Label kualitas jalur (Ground Truth) dari Tahap 2
+        \end{itemize}
+    \item \textbf{Real-time Inference}: Model memprediksi kualitas jalur $\hat{Q}_{path}$ secara real-time.
+\end{enumerate}
+
+\textbf{Catatan Penting tentang Integrasi:} Integrasi AHP dengan GAT dalam penelitian ini bersifat \textit{indirect integration}---bobot AHP digunakan untuk membangkitkan label kualitas jalur yang valid (\textit{ground truth}), kemudian model GAT dilatih untuk memprediksi label tersebut melalui pembelajaran supervised. Bobot AHP \textbf{tidak digunakan} untuk menginisialisasi parameter model GAT; seluruh parameter model ($\mathbf{W}$, $\vec{a}$, dan bobot MLP) dipelajari dari data melalui proses optimasi gradient descent standar. Pendekatan ini memastikan bahwa model GAT dapat:
+
+\begin{enumerate}
+    \item Mempelajari pola kompleks dari data yang mungkin tidak tertangkap oleh bobot AHP statis.
+    \item Beradaptasi dengan kondisi jaringan yang berubah tanpa perlu rekonfigurasi manual bobot AHP.
+    \item Menggeneralisasi ke skenario yang tidak pernah dilihat selama pelatihan.
+\end{enumerate}
+
+Dengan demikian, AHP berperan sebagai \textit{expert-guided labeling mechanism}, bukan sebagai \textit{model architecture constraint}.
+
+\section{Penelitian Terkait}
+Tinjauan studi dilakukan untuk memetakan posisi penelitian ini terhadap penelitian-penelitian sebelumnya yang relevan (\textit{State of the Art}). Pemetaan ini bertujuan untuk mengidentifikasi kesenjangan penelitian (\textit{research gap}) dan memastikan kebaruan kontribusi yang ditawarkan. Rangkuman perbandingan penelitian ditunjukkan pada Tabel \ref{tab:state_of_the_art}.
+
+
+\begin{longtable}{|p{2.5cm}|p{3.2cm}|p{2.2cm}|p{2.5cm}|p{4cm}|}
+    \caption{State of the Art Penelitian} \label{tab:state_of_the_art} \\
+    \hline
+    \textbf{Peneliti (Tahun)} & \textbf{Judul Penelitian} & \textbf{Masalah yang Diselesaikan} & \textbf{Metode yang Digunakan} & \textbf{Hasil \& Perbedaan dengan Penelitian Ini} \\
+    \hline
+    \endfirsthead
+
+    \multicolumn{5}{c}%
+    {{\tablename\ \thetable{} -- Lanjutan dari halaman sebelumnya}} \\
+    \hline
+    \textbf{Peneliti (Tahun)} & \textbf{Judul Penelitian} & \textbf{Masalah yang Diselesaikan} & \textbf{Metode yang Digunakan} & \textbf{Hasil \& Perbedaan dengan Penelitian Ini} \\
+    \hline
+    \endhead
+
+    \hline \multicolumn{5}{r}{{Lanjut ke halaman berikutnya...}} \\
+    \endfoot
+
+    \hline
+    \endlastfoot
+
+    Marouani dkk. \cite{marouani2024} & \textit{Advanced Traffic Engineering in WAN Using Graph Attention Networks} & Optimasi trafik pada jaringan WAN dengan topologi dinamis & GAT dengan mekanisme \textit{multi-head attention} & \textbf{Hasil:} Akurasi prediksi jalur 92\%, efisiensi komputasi meningkat 35\%. \newline \textbf{Perbedaan:} Penelitian ini menambahkan validasi multikriteria pakar via AHP untuk jaringan Layer 2 dengan STP, tidak hanya fokus pada metrik teknis. \\
+    \hline
+
+    Almasan dkk. \cite{almasan2022} & \textit{Deep Reinforcement Learning Meets Graph Neural Networks: Exploring a Routing Optimization Use Case} & Optimasi \textit{routing} dengan generalisasi terhadap topologi baru & DRL (PPO) + GNN dengan \textit{message-passing} & \textbf{Hasil:} Generalisasi baik terhadap topologi baru, peningkatan performa 40\% vs \textit{shortest path}. \newline \textbf{Perbedaan:} Penelitian ini menggunakan \textit{Supervised Learning} GAT yang lebih efisien (waktu training lebih singkat) dan terintegrasi dengan AHP untuk pertimbangan multikriteria. \\
+    \hline
+
+    Ye dkk. \cite{ye2025} & \textit{Path-Based Graph Neural Network for Robust and Resilient Routing in Distributed Traffic Engineering} & \textit{Routing} robust dan resilient dalam arsitektur terdistribusi & PathGNN dengan graf bipartit \textit{path-link} & \textbf{Hasil:} Adaptif terhadap kegagalan link dengan recovery time < 100ms, robust terhadap fluktuasi trafik. \newline \textbf{Perbedaan:} Penelitian ini fokus pada arsitektur terpusat Layer 2 dengan integrasi AHP untuk multikriteria, bukan arsitektur terdistribusi. \\
+    \hline
+
+    Lu dkk. \cite{lu2025} & \textit{Graph-based Reinforcement Learning for Software-Defined Networking Traffic Engineering} & \textit{Traffic Engineering} efisien pada SDN dengan skalabilitas tinggi & GRL-TE: TopoFlowNet (GNN) + A2C & \textbf{Hasil:} Performa mendekati optimal (gap < 5\%), waktu inferensi hanya beberapa milidetik, skalabel untuk jaringan besar. \newline \textbf{Perbedaan:} Penelitian ini mengintegrasikan \textit{expert knowledge} melalui AHP untuk validasi keputusan, bukan hanya \textit{pure learning} dari data. \\
+    \hline
+
+    Saaty \cite{saaty2008} & \textit{Decision Making with the Analytic Hierarchy Process} & Pengambilan keputusan multikriteria dengan preferensi subjektif & AHP dengan perbandingan berpasangan dan eigenvector & \textbf{Hasil:} Efektif mengkuantifikasi preferensi subjektif pakar dengan konsistensi terukur (CR), aplikasi luas di berbagai domain. \newline \textbf{Perbedaan:} Penelitian ini mengintegrasikan AHP dengan GAT untuk pembelajaran pola kompleks pada jaringan Layer 2, menggabungkan kekuatan AI dan \textit{expert judgment}. \\
+    \hline
+
+    \textbf{Penelitian Ini} & \textbf{Sistem Rekomendasi Jalur Optimal untuk Traffic Engineering Jaringan Layer 2 Menggunakan GAT dan AHP} & \textbf{Rekomendasi jalur optimal ISP Layer 2 dengan pertimbangan multikriteria} & \textbf{GAT + AHP terintegrasi} & \textbf{Kontribusi Unik:} Integrasi \textit{expert judgment} multikriteria (AHP) ke dalam arsitektur \textit{Deep Learning} (GAT) untuk jaringan Layer 2, menggabungkan optimasi matematis AI dengan validasi pakar. \\
+    \hline
+\end{longtable}
+
+Penelitian pertama oleh Marouani dkk. (2024) menerapkan \textit{Graph Attention Networks} (GAT) untuk \textit{Traffic Engineering} pada jaringan WAN. Penelitian tersebut membuktikan bahwa mekanisme \textit{attention} pada GAT mampu menangani topologi dinamis lebih baik daripada metode heuristik konvensional dengan meningkatkan akurasi pengambilan keputusan dan efisiensi komputasi secara signifikan \cite{marouani2024}. GAT yang diusulkan mampu memprediksi jalur optimal dengan mempertimbangkan kondisi jaringan real-time seperti beban trafik dan kapasitas link. Namun, penelitian ini hanya berfokus pada metrik performa teknis murni seperti utilisasi bandwidth dan delay tanpa mempertimbangkan preferensi kebijakan manajemen jaringan yang seringkali bersifat subjektif dan multikriteria pada ISP lokal, seperti prioritas keamanan, biaya operasional, atau kebijakan bisnis tertentu.
+
+Penelitian kedua oleh Almasan dkk. (2022) mengusulkan pendekatan \textit{Deep Reinforcement Learning} (DRL) yang digabungkan dengan GNN untuk optimasi \textit{routing}. Hasilnya menunjukkan kemampuan generalisasi yang kuat terhadap topologi jaringan baru yang tidak pernah dilihat saat pelatihan model, dengan peningkatan performa hingga 40\% dibandingkan algoritma \textit{shortest path} tradisional \cite{almasan2022}. Model DRL-GNN mampu beradaptasi dengan perubahan topologi secara dinamis melalui mekanisme pembelajaran berbasis \textit{reward}. Meskipun efektif dalam menangani berbagai topologi, pendekatan DRL memerlukan lingkungan simulasi yang sangat kompleks dan waktu pelatihan yang lama (hingga puluhan jam bahkan berhari-hari untuk jaringan skala menengah), yang menjadi kendala signifikan jika diterapkan pada infrastruktur ISP skala menengah dengan sumber daya komputasi terbatas. Selain itu, DRL membutuhkan eksplorasi ekstensif yang dapat menyebabkan keputusan suboptimal pada fase awal pelatihan.
+
+Penelitian ketiga oleh Ye dkk. (2025) mengembangkan \textit{Path-Based Graph Neural Network} (PathGNN) untuk \textit{routing} yang robust dan resilient dalam \textit{Distributed Traffic Engineering}. PathGNN menggunakan pendekatan pemodelan graf bipartit \textit{path-link} untuk menangkap dinamika sumber daya link yang dibagikan oleh jalur routing, dan mampu beradaptasi dengan kondisi jaringan yang tidak terduga seperti fluktuasi trafik dan kegagalan link dengan waktu recovery yang sangat cepat \cite{ye2025}. Arsitektur PathGNN terdiri dari dua komponen utama: \textit{path encoder} yang mempelajari representasi setiap jalur dan \textit{link encoder} yang menangkap status link dalam jaringan. Namun, fokus penelitian ini adalah pada arsitektur terdistribusi dimana setiap router membuat keputusan lokal secara independen, sehingga kurang optimal untuk arsitektur terpusat seperti jaringan Layer 2 dengan \textit{Spanning Tree Protocol} (STP/RSTP) yang membutuhkan kontrol terpusat dan koordinasi global untuk menghindari \textit{loop}.
+
+Penelitian keempat oleh Lu dkk. (2025) mengusulkan \textit{Graph-based Reinforcement Learning for Traffic Engineering} (GRL-TE) yang menggabungkan arsitektur GNN (TopoFlowNet) dengan mekanisme \textit{Advantage Actor-Critic} (A2C) untuk SDN. Penelitian ini berhasil mencapai performa mendekati optimal (gap kurang dari 5\% dari solusi optimal) sambil mempertahankan efisiensi komputasi yang tinggi pada berbagai skala jaringan dengan waktu inferensi hanya beberapa milidetik \cite{lu2025}. TopoFlowNet menggunakan arsitektur multi-layer yang mampu menangkap dependensi spasial dan temporal dalam trafik jaringan. Akan tetapi, penelitian ini menggunakan pendekatan pembelajaran penuh (\textit{full learning}) yang memerlukan dataset pelatihan yang besar (jutaan sampel) dan tidak mengintegrasikan pengetahuan pakar (\textit{expert knowledge}) dalam proses pengambilan keputusan, padahal dalam praktik jaringan nyata, pertimbangan pakar sangat penting untuk memvalidasi rekomendasi sistem terutama dalam kondisi anomali atau edge case yang jarang terjadi.
+
+Penelitian kelima oleh Saaty (2008) memperkenalkan \textit{Analytic Hierarchy Process} (AHP) sebagai metode pengambilan keputusan multikriteria yang terstruktur untuk mengorganisasi dan menganalisis keputusan kompleks berdasarkan matematika dan psikologi. AHP menggunakan perbandingan berpasangan untuk mengkuantifikasi bobot relatif dari berbagai kriteria keputusan dengan skala 1-9, kemudian menghitung eigenvector dari matriks perbandingan untuk mendapatkan prioritas global \cite{saaty2008}. Metode ini telah terbukti efektif dalam berbagai domain termasuk manajemen jaringan, perencanaan strategis, dan alokasi sumber daya, dengan konsistensi keputusan yang dapat diverifikasi melalui \textit{Consistency Ratio} (CR). Namun, AHP sendiri merupakan metode klasik yang tidak memanfaatkan kemampuan pembelajaran mesin untuk menangani pola kompleks dalam data jaringan skala besar atau memprediksi kondisi jaringan di masa depan berdasarkan data historis.
+
+Berdasarkan tinjauan di atas, ditemukan beberapa kesenjangan penelitian (\textit{research gap}) yang menjadi dasar penelitian ini. Pertama, belum ada penelitian yang menggabungkan kemampuan adaptif GAT dalam mempelajari pola spasial topologi jaringan dengan metode pembobotan multikriteria berbasis AHP untuk mengintegrasikan \textit{expert judgment}. Penelitian-penelitian sebelumnya cenderung menggunakan pendekatan \textit{pure learning} (Marouani dkk., Almasan dkk., Lu dkk.) atau metode klasik murni (Saaty), namun tidak ada yang menggabungkan keduanya dalam konteks optimasi jalur jaringan. Integrasi ini penting untuk memastikan bahwa rekomendasi AI tidak hanya optimal secara matematis, tetapi juga valid dan dapat diterima menurut standar operasional serta intuisi pakar jaringan (\textit{Network Engineer}).
+
+Kedua, penelitian ini secara spesifik menargetkan jaringan Layer 2 dengan, yang berbeda dari fokus penelitian sebelumnya pada Layer 3 (Marouani dkk., Almasan dkk.) atau SDN (Lu dkk.). Jaringan Layer 2 memiliki karakteristik unik seperti \textit{loop prevention} melalui STP yang menyebabkan link redundan tidak termanfaatkan optimal, sehingga memerlukan pendekatan \textit{traffic engineering} yang berbeda. Ketiga, penelitian ini menggunakan pendekatan \textit{supervised learning} dengan GAT yang lebih efisien dari segi waktu pelatihan dibandingkan DRL (Almasan dkk., Lu dkk.), menjadikannya lebih praktis untuk diterapkan pada ISP skala menengah dengan keterbatasan sumber daya komputasi.
+
+Dengan demikian, kontribusi unik penelitian ini terletak pada pengembangan sistem rekomendasi jalur optimal yang menggabungkan kekuatan pembelajaran mesin (GAT) dengan validasi pakar multikriteria (AHP) secara terintegrasi, khususnya untuk infrastruktur jaringan Layer 2 dengan STP/RSTP pada konteks ISP lokal Indonesia.

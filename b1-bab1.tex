@@ -1,0 +1,62 @@
+\chapter{PENDAHULUAN}
+
+\section{Latar Belakang}
+
+% O (Obyek Penelitian & Masalah Spesifik Lapangan)
+PT Lare Osing Ndo merupakan \textit{Internet Service Provider} (ISP) yang menggunakan infrastruktur \textit{switch} Layer 2 dengan teknologi VLAN. Berbeda dengan implementasi standar yang mengandalkan protokol otomatisasi, perusahaan menerapkan strategi \textit{manual VLAN steering} untuk memaksimalkan penggunaan kapasitas \textit{link} redundan yang semestinya diblokir jika menggunakan \textit{Spanning Tree Protocol} (STP). Namun, absennya mekanisme otomatisasi ini menempatkan beban berat pada administrator jaringan. Seiring dengan pertumbuhan jumlah pengguna dan volume trafik internet, ketergantungan pada konfigurasi manual menciptakan tantangan serius: administrator harus memilih jalur terbaik secara manual untuk memenuhi \textit{Service Level Agreement} (SLA), sebuah tugas yang semakin sulit dilakukan secara presisi di tengah kompleksitas topologi dan variabilitas beban trafik yang terus meningkat.
+
+% M (Metode-metode yang Ada)
+Untuk menentukan jalur optimal dalam jaringan, terdapat beberapa pendekatan yang umum digunakan. Pertama, algoritma jalur terpendek seperti Dijkstra yang menghitung rute berdasarkan metrik jarak atau \textit{hop count}. Kedua, metode \textit{Traffic Engineering} (TE) konvensional yang seringkali hanya mengandalkan intuisi administrator dalam membagi beban trafik. Ketiga, pendekatan berbasis \textit{Graph Neural Networks} (GNN) yang mulai diakui sebagai metode \textit{state-of-the-art} untuk menangani data berbentuk graf \cite{wu2021}, khususnya struktur topologi jaringan \cite{zhou2020}. Keempat, metode pengambilan keputusan multikriteria seperti \textit{Analytic Hierarchy Process} (AHP) yang terbukti efektif dalam menangani masalah dengan banyak kriteria \cite{saaty2008}, termasuk dalam konteks manajemen prioritas jaringan \cite{giouroukelis2025}.
+
+% KK (Kelebihan dan Kelemahan - Menekankan Gap Optimasi Manual)
+Algoritma Dijkstra memiliki kelebihan dalam kesederhanaan implementasi, namun kelemahannya adalah membebani \textit{controller} karena harus melakukan kalkulasi ulang secara menyeluruh setiap ada perubahan topologi. Di sisi lain, metode manual yang saat ini diterapkan memberikan fleksibilitas penuh terhadap penggunaan \textit{bandwidth}, tetapi sangat tidak efektif dalam menangani pola trafik yang dinamis \cite{marouani2024}. Ketiadaan analisis data \textit{real-time} membuat keputusan administrator seringkali tidak optimal, dimana jalur yang dipilih mungkin memiliki latensi tinggi atau beban perangkat yang hampir penuh tanpa disadari \cite{jiang2023}. Oleh karena itu, diperlukan metode cerdas seperti GNN, khususnya \textit{Graph Attention Network} (GAT), yang unggul dalam mengenali fitur-fitur penting pada jalur melalui mekanisme \textit{attention} \cite{velickovic2017, kato2024} untuk memberikan rekomendasi jalur berkualitas tinggi secara cepat.
+
+% Masa (Masalah pada Metode GAT & Kebutuhan Validasi)
+Meskipun integrasi GNN menjanjikan peningkatan performa jaringan \cite{ye2025}, penerapan GAT secara mandiri menghadapi kendala dalam menentukan prioritas antar parameter jaringan. Dalam lingkungan manual yang kompleks, keputusan pemilihan jalur harus mempertimbangkan banyak parameter kinerja sekaligus, seperti penggunaan CPU, kapasitas RAM, dan kualitas sinyal optik. GAT tidak memiliki mekanisme bawaan untuk menentukan bobot prioritas ini secara objektif sesuai standar kualitas layanan ISP. Tanpa panduan bobot yang valid, rekomendasi AI berpotensi menyarankan jalur yang secara matematis pendek namun memiliki kualitas link yang buruk atau membebani perangkat yang sudah sibuk.
+
+% Sol (Solusi Perbaikan Metode)
+Untuk mengatasi keterbatasan tersebut, penelitian ini mengajukan pendekatan \textit{hybrid} yang mengintegrasikan GAT dengan pembobotan AHP. Integrasi AHP berfungsi untuk memvalidasi parameter kualitas jalur berdasarkan penilaian pakar \cite{khan2020}, yang kemudian dijadikan standar (\textit{label}) bagi GAT untuk dipelajari. Pendekatan ini menjembatani kesenjangan antara kalkulasi matematis AI dengan standar kualitas operasional dari pakar jaringan, sehingga GAT dapat mempelajari pola trafik yang paling efisien dan stabil \cite{rahman2023, lassen2025}. Sistem ini berperan sebagai \textit{Decision Support System} yang membantu administrator menemukan jalur dengan kualitas node dan link terbaik tanpa harus menganalisis data telemetri yang masif secara manual.
+
+% Tu (Rangkuman Tujuan Penelitian)
+Penelitian ini bertujuan untuk mengembangkan sistem rekomendasi jalur optimal pada jaringan Layer 2 PT Lare Osing Ndo dengan mengintegrasikan GAT dan AHP. Sistem ini diharapkan dapat meningkatkan efisiensi \textit{Traffic Engineering}, memberikan rekomendasi jalur berdasarkan kualitas perangkat dan koneksi yang paling optimal, serta membantu administrator mencapai keseimbangan beban yang lebih baik dengan tetap mempertahankan kendali operasional yang sistematis.
+
+
+\section{Perumusan Masalah}
+Berdasarkan uraian latar belakang di atas, beberapa permasalahan yang perlu dijawab dalam penelitian ini adalah:
+\begin{enumerate}
+    \item Bagaimana metode GAT dapat menilai dan merekomendasikan jalur terbaik berdasarkan fitur-fitur pada level node dan edge serta bobot prioritas yang diperoleh dari AHP?
+
+    \item Bagaimana pendekatan GAT-AHP dapat mengoptimalkan traffic engineering dalam menangani distribusi beban dan pola trafik yang dinamis?
+
+    \item Sejauh mana keunggulan model GAT-AHP dibandingkan algoritma konvensional dalam hal adaptabilitas terhadap perubahan topologi dan efisiensi komputasi?
+\end{enumerate}
+
+\section{Tujuan Penelitian}
+Tujuan yang hendak dicapai melalui penelitian ini meliputi:
+\begin{enumerate}
+    \item Mengembangkan model GAT yang mampu menilai dan merekomendasikan jalur terbaik berdasarkan fitur-fitur pada level node dan edge serta bobot prioritas yang diperoleh dari AHP untuk optimasi traffic engineering pada jaringan PT Lare Osing Ndo.
+    \item Mengoptimalkan traffic engineering menggunakan pendekatan GAT-AHP dalam menangani distribusi beban dan pola trafik yang dinamis.
+    \item Mengukur dan membandingkan keunggulan model GAT-AHP terhadap algoritma konvensional dalam hal adaptabilitas terhadap perubahan topologi dan efisiensi komputasi.
+\end{enumerate}
+
+\section{Manfaat Penelitian}
+Hasil penelitian ini diharapkan dapat memberikan kontribusi berupa:
+\begin{enumerate}
+    \item \textbf{Bagi Perusahaan:} Menghadirkan solusi berbasis kecerdasan buatan yang dapat mengoptimalkan traffic engineering, mempercepat respons terhadap gangguan jaringan, dan meningkatkan efisiensi distribusi trafik, sekaligus menjadi landasan bagi pengembangan sistem otomasi jaringan di masa mendatang.
+
+    \item \textbf{Secara Teoritis:} Menyumbangkan wawasan ilmiah mengenai integrasi metode AHP dengan GAT untuk optimasi routing dan traffic engineering pada jaringan WAN/ISP skala lokal, serta melengkapi penelitian-penelitian terdahulu yang umumnya lebih menitikberatkan pada pendekatan simulasi atau jaringan dengan skala lebih luas.
+\end{enumerate}
+
+\section{Batasan Masalah}
+Agar penelitian tetap terarah pada sasaran utama, beberapa pembatasan masalah ditetapkan sebagai berikut:
+\begin{enumerate}
+    \item Data mengenai topologi dan karakteristik jaringan diperoleh dari perangkat operasional PT Lare Osing Ndo, mencakup fitur pada tingkat \textit{Node} (CPU, RAM, beban Trafik, tingkat Utilisasi) serta fitur pada tingkat \textit{Edge} (Kualitas Link, Bandwidth, Kecepatan, Jarak, dan Status).
+
+    \item Penentuan bobot prioritas antar fitur dilakukan melalui metode AHP dengan mendasarkan pada penilaian dari pakar, dalam hal ini \textit{network engineer} berpengalaman di PT Lare Osing Ndo.
+
+    \item Pembangunan model rekomendasi jalur menggunakan arsitektur \textit{Graph Attention Network} (GAT) dengan pengaturan \textit{hyperparameter} seperti jumlah lapisan, unit tersembunyi, dan konfigurasi \textit{multi-head attention} yang ditetapkan melalui serangkaian eksperimen guna memperoleh hasil terbaik.
+
+    \item Evaluasi model mencakup pengujian pada skenario perubahan topologi dinamis dan perbandingan efisiensi komputasi dengan algoritma pencarian jalur konvensional seperti \textit{Dijkstra}.
+
+    \item Dataset yang digunakan untuk pelatihan mencakup sampel jalur dengan tingkat optimalitas yang beragam, dengan proporsi yang disesuaikan agar mendukung proses pembelajaran terawasi (\textit{supervised learning}).
+\end{enumerate}
