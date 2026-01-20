@@ -1,0 +1,48 @@
+# --- Core LaTeX auxiliary files ---
+*.aux
+*.log
+*.out
+*.toc
+*.lof
+*.lot
+*.fls
+*.fdb_latexmk
+*.synctex.gz
+*.synctex(busy)
+*.dvi
+*.nav
+*.snm
+*.vrb
+
+# --- Bibliography auxiliary files (BibTeX/Biber) ---
+*.bbl
+*.blg
+*.bcf
+*.run.xml
+
+# --- Index and Glossary auxiliary files ---
+*.idx
+*.ind
+*.ilg
+*.gls
+*.glo
+*.glg
+*.ist
+
+# --- PDF Output ---
+# Hapus tanda pagar (#) di bawah jika Anda TIDAK ingin menyimpan PDF di git
+# *.pdf
+
+# --- Editor & OS specific files ---
+# VS Code (LaTeX Workshop)
+.vscode/
+__latexindent_temp.tex
+
+# Windows
+Thumbs.db
+
+# macOS
+.DS_Store
+
+# TeXstudio
+*.txss

@@ -1,7 +1,6 @@
 %==================================================================
-% Ini adalah abstrak dalam bahasa inggris 
+% Ini adalah abstrak dalam bahasa inggris
 %==================================================================
-
 %% DILARANG EDIT BAGIAN INI
 \clearpage
 \phantomsection
@@ -9,9 +8,7 @@
 \begin{center}
     \textbf{\large{\judulen}}
 \end{center}
-
 \vspace{0.5cm}
-
 \noindent
 \begin{tabular}{@{}ll}
     Name       & : \penulis \\
@@ -21,24 +18,17 @@
                       $\bullet$ \pembimbingdua
                    \end{tabular}
 \end{tabular}
-
 \vspace{1cm}
-
 \begin{center}
     \textbf{ABSTRACT}
 \end{center}
-
 \vspace{0.5cm}
 %% DILARANG EDIT BAGIAN INI
-
 %% edit bagian ini
-The abstract is a short summary that explains in general the contents of the final assignment report. The abstract is written in three (3) paragraphs containing several sentences stating the objectives, methods, results and conclusions of the final assignment report. The first paragraph contains the background and objectives of the final assignment. The second paragraph contains the method and discussion. The third paragraph contains the results and conclusions of the final assignment carried out.
+PT Lare Osing Ndo as an Internet Service Provider faces challenges in optimizing traffic engineering on Layer 2 networks with VLAN technology. The manual VLAN steering strategy implemented to maximize redundant link capacity creates a heavy burden on network administrators, particularly in determining optimal paths with precision amid topology complexity and dynamic traffic load variability. This research aims to develop an optimal path recommendation system using the integration of Graph Attention Network (GAT) and Analytic Hierarchy Process (AHP) to improve traffic engineering efficiency and help administrators achieve better load balancing.
 
-The abstract must explain clearly and concisely what is discussed in the final project report, why this research is important and what was found from the research. The abstract must be written in language that is easy to understand and must include important information discussed in the final project report.
+The research method employs a hybrid approach integrating GAT with AHP weighting. AHP is used to determine network feature priority weights based on expert judgment, which then serves as the labeling standard for GAT model training. The system evaluates path quality based on node-level criteria (CPU, RAM, traffic load, utilization) and edge-level criteria (optical link quality, error rate, packet loss, bandwidth utilization, interface speed, distance, and status). Data is collected through SNMP protocol with 1-minute polling intervals from 27 active devices. The GAT model is designed with 3 layers to learn feature representations and multi-head attention mechanisms to capture complex patterns in network topology. Evaluation is conducted using Mean Squared Error (MSE) with comparison against conventional algorithms such as Dijkstra.
 
-The abstract must contain words that are relevant to the final project report and be written in formal and academic language. The abstract is an important part of a final assignment report because it is the part that is first read by the reader and must be able to provide a clear picture of the contents of the final assignment report. Therefore, the abstract must be written well and as well as possible in order to provide a clear picture of the final project report being written. The length of the abstract should be limited to one page, including keywords. Three keywords are considered sufficient, each of which contains a combination of main words, which can represent the contents of the Abstract.\\[0.6cm]
+The developed system, named "Laros Watch", is implemented using microservices architecture with Bun/Hono backend, FastAPI/PyTorch AI engine, and SvelteKit frontend with real-time topology visualization. The AHP-GAT integration is expected to provide path recommendations that are not only mathematically optimal but also valid according to network expert operational standards. This research contributes to presenting an artificial intelligence-based solution for traffic engineering optimization on Layer 2 networks at local ISP scale, bridging the gap between AI mathematical calculations and multi-criteria network management policy preferences.\\[0.6cm]
 %% edit sampai sini
-
-%% DILARANG EDIT BAGIAN INI
-\noindent Key words : Abstract Concepts, Abstract Components, Key Words.
-%% DILARANG EDIT BAGIAN INI
+\noindent Key words : Graph Attention Network, Analytic Hierarchy Process, Traffic Engineering.

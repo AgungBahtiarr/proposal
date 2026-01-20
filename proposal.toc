@@ -1,11 +1,11 @@
 \babel@toc {indonesian}{}\relax 
 \contentsline {chapter}{HALAMAN SAMPUL}{i}{Doc-Start}%
-\contentsline {chapter}{HALAMAN PENGESAHAN}{ii}{Doc-Start}%
-\contentsline {chapter}{ABSTRAK}{iii}{section*.1}%
-\contentsline {chapter}{ABSTRACT}{iv}{section*.2}%
-\contentsline {chapter}{DAFTAR ISI}{v}{section*.3}%
-\contentsline {chapter}{DAFTAR GAMBAR}{vi}{section*.4}%
-\contentsline {chapter}{DAFTAR TABEL}{vii}{section*.5}%
+\contentsline {chapter}{HALAMAN PENGESAHAN}{iii}{Doc-Start}%
+\contentsline {chapter}{ABSTRAK}{v}{section*.1}%
+\contentsline {chapter}{ABSTRACT}{vii}{section*.2}%
+\contentsline {chapter}{DAFTAR ISI}{ix}{section*.3}%
+\contentsline {chapter}{DAFTAR GAMBAR}{xi}{section*.4}%
+\contentsline {chapter}{DAFTAR TABEL}{xiii}{section*.5}%
 \contentsline {chapter}{\numberline {1}PENDAHULUAN}{1}{chapter.1}%
 \contentsline {section}{\numberline {1.1}Latar Belakang}{1}{section.1.1}%
 \contentsline {section}{\numberline {1.2}Perumusan Masalah}{2}{section.1.2}%
@@ -44,26 +44,29 @@
 \contentsline {subsubsection}{Perhitungan Skor Kualitas Jalur}{19}{subsubsection*.32}%
 \contentsline {subsubsection}{Alur Kerja Integrasi AHP-GAT}{19}{subsubsection*.33}%
 \contentsline {section}{\numberline {2.2}Penelitian Terkait}{21}{section.2.2}%
-\contentsline {chapter}{\numberline {3}METODOLOGI PENELITIAN}{28}{chapter.3}%
-\contentsline {section}{\numberline {3.1}Waktu, Tempat, dan Jadwal Penelitian}{28}{section.3.1}%
-\contentsline {subsection}{\numberline {3.1.1}Waktu Pelaksanaan Penelitian}{28}{subsection.3.1.1}%
-\contentsline {subsection}{\numberline {3.1.2}Tempat Pelaksanaan Penelitian}{28}{subsection.3.1.2}%
-\contentsline {subsection}{\numberline {3.1.3}Jadwal Penelitian}{28}{subsection.3.1.3}%
-\contentsline {section}{\numberline {3.2}Tahapan Penelitian}{28}{section.3.2}%
-\contentsline {subsection}{\numberline {3.2.1}Identifikasi Masalah dan Studi Literatur}{29}{subsection.3.2.1}%
-\contentsline {paragraph}{A. Analisis Masalah Sistem Eksisting}{29}{paragraph*.37}%
-\contentsline {paragraph}{B. Studi Literatur}{29}{paragraph*.38}%
-\contentsline {subsection}{\numberline {3.2.2}Desain Sistem}{30}{subsection.3.2.2}%
-\contentsline {subsubsection}{A. Alur Diagram Sistem}{30}{subsubsection*.39}%
-\contentsline {paragraph}{Tahap 1: Pengumpulan dan Preprocessing Data}{30}{paragraph*.41}%
-\contentsline {paragraph}{Tahap 2: Pembuatan Dataset dan Pelabelan Berbasis Aturan}{31}{paragraph*.42}%
-\contentsline {paragraph}{Tahap 3: Pengembangan dan Pelatihan Model AI}{31}{paragraph*.43}%
-\contentsline {paragraph}{Tahap 4: Pengujian dan Evaluasi Model}{37}{paragraph*.48}%
-\contentsline {paragraph}{Tahap 5: Implementasi Inferensi dan Integrasi Sistem}{37}{paragraph*.50}%
-\contentsline {subsubsection}{B. Desain Antarmuka Sistem}{39}{subsubsection*.52}%
-\contentsline {subsubsection}{C. PDM (Physical Data Model)}{40}{subsubsection*.56}%
-\contentsline {paragraph}{1. Entitas Manajemen Topologi Fisik}{41}{paragraph*.58}%
-\contentsline {paragraph}{2. Entitas Monitoring dan Histori (Time-Series)}{42}{paragraph*.59}%
-\contentsline {paragraph}{3. Entitas Manajemen Logis (VLAN dan Pengguna)}{42}{paragraph*.60}%
-\contentsline {paragraph}{4. Integritas Relasi Antar Entitas}{42}{paragraph*.61}%
-\contentsline {chapter}{DAFTAR PUSTAKA}{44}{section*.62}%
+\contentsline {chapter}{\numberline {3}METODOLOGI PENELITIAN}{26}{chapter.3}%
+\contentsline {section}{\numberline {3.1}Waktu, Tempat, dan Jadwal Penelitian}{26}{section.3.1}%
+\contentsline {subsection}{\numberline {3.1.1}Waktu Pelaksanaan Penelitian}{26}{subsection.3.1.1}%
+\contentsline {subsection}{\numberline {3.1.2}Tempat Pelaksanaan Penelitian}{26}{subsection.3.1.2}%
+\contentsline {subsection}{\numberline {3.1.3}Jadwal Penelitian}{26}{subsection.3.1.3}%
+\contentsline {section}{\numberline {3.2}Tahapan Penelitian}{26}{section.3.2}%
+\contentsline {subsection}{\numberline {3.2.1}Identifikasi Masalah dan Studi Literatur}{27}{subsection.3.2.1}%
+\contentsline {paragraph}{A. Analisis Masalah Sistem Eksisting}{27}{paragraph*.37}%
+\contentsline {paragraph}{B. Studi Literatur}{27}{paragraph*.38}%
+\contentsline {subsection}{\numberline {3.2.2}Desain Sistem}{28}{subsection.3.2.2}%
+\contentsline {subsubsection}{A. PDM (Physical Data Model)}{28}{subsubsection*.39}%
+\contentsline {paragraph}{1. Entitas Manajemen Topologi Fisik}{28}{paragraph*.41}%
+\contentsline {paragraph}{2. Entitas Monitoring dan Histori (Time-Series)}{29}{paragraph*.42}%
+\contentsline {paragraph}{3. Entitas Manajemen Logis (VLAN dan Pengguna)}{29}{paragraph*.43}%
+\contentsline {paragraph}{4. Integritas Relasi Antar Entitas}{30}{paragraph*.44}%
+\contentsline {subsubsection}{B. Alur Diagram Sistem}{30}{subsubsection*.45}%
+\contentsline {paragraph}{Tahap 1: Pengumpulan dan Preprocessing Data}{30}{paragraph*.47}%
+\contentsline {paragraph}{Tahap 2: Pembuatan Dataset dan Pelabelan Berbasis Aturan}{31}{paragraph*.48}%
+\contentsline {paragraph}{Tahap 3: Pengembangan dan Pelatihan Model AI}{31}{paragraph*.49}%
+\contentsline {paragraph}{Tahap 4: Pengujian dan Evaluasi Model}{37}{paragraph*.54}%
+\contentsline {paragraph}{Tahap 5: Implementasi Inferensi dan Integrasi Sistem}{38}{paragraph*.56}%
+\contentsline {subsection}{\numberline {3.2.3}Pengujian dan Evaluasi Model}{40}{subsection.3.2.3}%
+\contentsline {subsubsection}{Baseline Algorithm: Weighted Dijkstra}{40}{subsubsection*.58}%
+\contentsline {subsubsection}{Metodologi Pengujian}{40}{subsubsection*.59}%
+\contentsline {subsubsection}{C. Desain Antarmuka Sistem}{42}{subsubsection*.60}%
+\contentsline {chapter}{DAFTAR PUSTAKA}{44}{section*.64}%

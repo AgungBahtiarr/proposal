@@ -4,10 +4,38 @@ The top-level auxiliary file: proposal.aux
 The style file: apalike.bst
 A level-1 auxiliary file: untouch/xx-sampul-proposal.aux
 A level-1 auxiliary file: untouch/xx-sampuldalam-proposal.aux
+A level-1 auxiliary file: a4-kosong.aux
 A level-1 auxiliary file: untouch/xx-persetujuan-proposal.aux
+Already encountered file a4-kosong.aux
+---line 24 of file proposal.aux
+ : \@input{a4-kosong.aux
+ :                      }
+I'm skipping whatever remains of this command
 A level-1 auxiliary file: a2-abstrak.aux
+Already encountered file a4-kosong.aux
+---line 26 of file proposal.aux
+ : \@input{a4-kosong.aux
+ :                      }
+I'm skipping whatever remains of this command
 A level-1 auxiliary file: a3-abstract.aux
-A level-1 auxiliary file: untouch/xx-daftar.aux
+Already encountered file a4-kosong.aux
+---line 28 of file proposal.aux
+ : \@input{a4-kosong.aux
+ :                      }
+I'm skipping whatever remains of this command
+A level-1 auxiliary file: untouch/xx-daftar-isi.aux
+Already encountered file a4-kosong.aux
+---line 30 of file proposal.aux
+ : \@input{a4-kosong.aux
+ :                      }
+I'm skipping whatever remains of this command
+A level-1 auxiliary file: untouch/xx-daftar-gambar.aux
+A level-1 auxiliary file: untouch/xx-daftar-tabel.aux
+Already encountered file a4-kosong.aux
+---line 33 of file proposal.aux
+ : \@input{a4-kosong.aux
+ :                      }
+I'm skipping whatever remains of this command
 A level-1 auxiliary file: b1-bab1.aux
 A level-1 auxiliary file: b2-bab2.aux
 A level-1 auxiliary file: b3-bab3.aux
@@ -17,7 +45,7 @@ Warning--empty journal in utilization_based_te
 Warning--can't use both volume and number fields in packet_loss_detection
 You've used 52 entries,
             1935 wiz_defined-function locations,
-            781 strings with 13491 characters,
+            784 strings with 13563 characters,
 and the built_in function-call counts, 22576 in all, are:
 = -- 2196
 > -- 1078
@@ -56,4 +84,4 @@ warning$ -- 3
 while$ -- 184
 width$ -- 0
 write$ -- 679
-(There were 3 warnings)
+(There were 5 error messages)

@@ -131,7 +131,50 @@ Studi literatur dilakukan untuk mengkaji \textit{state-of-the-art} dalam intelli
 
 \subsection{Desain Sistem}
 
-\subsubsection{A. Alur Diagram Sistem}
+\subsubsection{A. PDM (Physical Data Model)}
+Perancangan basis data diimplementasikan menggunakan sistem manajemen basis data relasional (RDBMS) yang mendukung integritas referensial dan skalabilitas. Skema ini dirancang untuk memisahkan data inventaris jaringan yang bersifat statis dengan data telemetri (\textit{time-series}) yang bersifat dinamis. Struktur lengkap tabel dan relasi antar entitas ditunjukkan pada Gambar \ref{fig:erd_diagram}.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\textwidth]{images/watch_erd.png}
+    \caption{Diagram Physical Data Mode}
+    \label{fig:erd_diagram}
+\end{figure}
+
+Struktur basis data terdiri dari tiga kelompok entitas utama, yaitu manajemen topologi, penyimpanan histori data, dan manajemen logis jaringan. Berikut adalah deskripsi rinci dari entitas-entitas tersebut:
+
+\paragraph{1. Entitas Manajemen Topologi Fisik}
+Kelompok tabel ini merepresentasikan infrastruktur fisik jaringan dan konektivitasnya:
+\begin{enumerate}[label=\alph*.]
+    \item \textbf{nodes:} Tabel ini merupakan entitas induk yang menyimpan data perangkat jaringan. Atribut kunci meliputi lokasi geografis (\texttt{lat, lng}) untuk visualisasi peta, \texttt{ipMgmt} untuk akses SNMP, serta status operasional perangkat terkini. Identifikasi unik menggunakan format \textit{nanoid}.
+    \item \textbf{interfaces:} Menyimpan detail antarmuka fisik dari setiap \textit{node}. Tabel ini memiliki relasi \textit{one-to-many} dengan tabel \textbf{nodes} dan menerapkan aturan \textit{cascade delete}. Data yang disimpan meliputi kapasitas \textit{bandwidth} (\texttt{ifSpeed}), level sinyal optik (\texttt{opticalTx/Rx}), dan kalkulasi trafik rata-rata per jam.
+    \item \textbf{connections:} Tabel ini memetakan hubungan fisik antar perangkat. Relasi dibentuk dengan menghubungkan sepasang perangkat (\texttt{deviceA}, \texttt{deviceB}) melalui antarmuka spesifik (\texttt{interfaceA}, \texttt{interfaceB}). Tabel ini juga menyimpan jalur logis yang melewati titik perantara (\textit{waypoints}) dalam format JSON.
+    \item \textbf{waypoints:} Merepresentasikan titik pasif dalam jaringan, seperti ODP (\textit{Optical Distribution Point}) atau titik penyambungan (\textit{joint closure}), yang digunakan untuk menggambar jalur kabel pada peta.
+\end{enumerate}
+
+\paragraph{2. Entitas Monitoring dan Histori (Time-Series)}
+Untuk keperluan analisis tren dan audit, sistem memisahkan data historis dari data operasional:
+\begin{enumerate}[label=\alph*.]
+    \item \textbf{trafficHistory \& nodeResourceHistory:} Kedua tabel ini menyimpan rekam jejak performa jaringan dari waktu ke waktu. \textbf{trafficHistory} mencatat trafik masuk/keluar pada antarmuka, sedangkan \textbf{nodeResourceHistory} mencatat penggunaan CPU dan RAM perangkat. Tabel ini diindeks berdasarkan waktu (\textit{timestamp}) untuk mempercepat proses \textit{query} analitik.
+    \item \textbf{nodeChangeLogs \& interfaceChangeLogs:} Berfungsi sebagai tabel audit untuk melacak perubahan status (misalnya: dari \textit{Up} ke \textit{Down}) atau fluktuasi sinyal optik yang signifikan. Setiap perubahan dicatat beserta tipe perubahannya (\texttt{changeType}) untuk keperluan \textit{troubleshooting}.
+\end{enumerate}
+
+\paragraph{3. Entitas Manajemen Logis (VLAN dan Pengguna)}
+Kelompok ini menangani konfigurasi logis dan akses sistem:
+\begin{enumerate}[label=\alph*.]
+    \item \textbf{vlans \& vlanInterfaces:} Tabel \textbf{vlans} mendefinisikan ID dan nama VLAN global. Tabel asosiasi \textbf{vlanInterfaces} memetakan hubungan \textit{many-to-many} antara VLAN, \textit{nodes}, dan \textit{interfaces}, mencatat apakah VLAN tersebut berstatus \textit{tagged} atau \textit{untagged} pada antarmuka tertentu.
+    \item \textbf{users:} Tabel otentikasi yang menyimpan kredensial administrator untuk akses ke dasbor sistem.
+\end{enumerate}
+
+\paragraph{4. Integritas Relasi Antar Entitas}
+Hubungan antar tabel dirancang untuk menjaga konsistensi data topologi:
+\begin{enumerate}[label=\alph*.]
+    \item \textbf{Relasi Nodes - Interfaces:} Menggunakan relasi \textit{One-to-Many} dimana satu perangkat memiliki banyak antarmuka. Jika \textit{node} dihapus, seluruh data antarmuka dan historinya akan terhapus otomatis (\textit{cascade delete}).
+    \item \textbf{Relasi Koneksi:} Tabel \textbf{connections} memiliki empat \textit{Foreign Key} sekaligus untuk memastikan validitas koneksi, yaitu ke \texttt{deviceA}, \texttt{interfaceA}, \texttt{deviceB}, dan \texttt{interfaceB}.
+    \item \textbf{Constraint Unik:} Untuk mencegah duplikasi data, diterapkan batasan unik komposit (misalnya: \texttt{nodeId + ifIndex} pada tabel \textit{interfaces} dan \texttt{number} pada tabel \textit{vlans}).
+\end{enumerate}
+
+\subsubsection{B. Alur Diagram Sistem}
 \label{subsec:alur_sistem}
 
 Gambar \ref{fig:model_flow} mengilustrasikan arsitektur sistem secara menyeluruh, mulai dari pengumpulan data mentah dari perangkat jaringan hingga proses evaluasi model. Penjelasan rinci mengenai setiap tahapan dalam diagram tersebut diuraikan pada sub-bab berikut.
@@ -543,7 +586,76 @@ Proses inferensi melibatkan kolaborasi antar komponen berikut:
     Sisi klien dibangun menggunakan \textbf{SvelteKit}. Hasil rekomendasi jalur dari AI divisualisasikan menggunakan peta interaktif (\textbf{Leaflet}) yang didukung oleh layanan routing \textbf{OSRM} untuk memetakan jalur logis jaringan ke koordinat geografis fisik.
 \end{enumerate}
 
-\subsubsection{B. Desain Antarmuka Sistem}
+\subsection{Pengujian dan Evaluasi Model}
+
+Untuk menjawab rumusan masalah ketiga mengenai keunggulan model GAT-AHP dibandingkan algoritma konvensional, dilakukan pengujian komparatif dengan \textbf{Weighted Dijkstra} sebagai baseline. Pemilihan Weighted Dijkstra sebagai pembanding didasarkan pada pertimbangan fairness, karena kedua metode menggunakan bobot AHP yang identik untuk mengevaluasi kualitas jalur.
+
+\subsubsection{Baseline Algorithm: Weighted Dijkstra}
+
+Algoritma Dijkstra diimplementasikan dengan modifikasi pada fungsi cost:
+\begin{equation}
+\text{edge\_cost} = \frac{1}{Q_{\text{edge}}}
+\end{equation}
+dimana $Q_{\text{edge}}$ dihitung menggunakan Persamaan 2.21 (bobot AHP yang sama dengan GAT-AHP). Algoritma ini mencari jalur dengan total cost minimal, yang ekuivalen dengan jalur berkualitas maksimal.
+
+\subsubsection{Metodologi Pengujian}
+
+\begin{longtable}{|p{3cm}|p{3.5cm}|p{4cm}|p{4cm}|}
+\caption{Rangkuman Metodologi Pengujian Model GAT-AHP} \label{tab:metodologi_pengujian} \\
+
+\hline
+\textbf{Kategori} & \textbf{Aspek} & \textbf{Deskripsi} & \textbf{Metrik/Target} \\ \hline
+\endfirsthead
+
+\multicolumn{4}{c}{{\bfseries \tablename\ \thetable{} -- Lanjutan dari halaman sebelumnya}} \\
+\hline
+\textbf{Kategori} & \textbf{Aspek} & \textbf{Deskripsi} & \textbf{Metrik/Target} \\ \hline
+\endhead
+
+\hline \multicolumn{4}{|r|}{{Berlanjut ke halaman berikutnya...}} \\ \hline
+\endfoot
+
+\hline
+\endlastfoot
+
+% --- Isi Tabel ---
+\textbf{Skenario Pengujian Adaptabilitas}
+& Skenario 1: Link Failure
+& Simulasi: Menonaktifkan 2-3 link secara acak. Tujuan: Menguji kemampuan memberikan jalur alternatif yang valid
+& Path validity rate (\%), Degradasi kualitas jalur alternatif \\ \cline{2-4}
+& Skenario 2: Dynamic Load Variation
+& Simulasi: Mengubah fitur node (CPU, RAM, Traffic) untuk simulasi peak hour. Tujuan: Menguji responsivitas terhadap perubahan kondisi jaringan real-time
+& Kesesuaian rekomendasi dengan kondisi beban, Waktu menghasilkan rekomendasi baru \\ \hline
+
+\textbf{Pengujian Efisiensi Komputasi}
+& Inference Time
+& Waktu menghasilkan rekomendasi satu jalur
+& Milidetik (ms), rata-rata dari 100 eksekusi \\ \cline{2-4}
+& Memory Usage
+& Penggunaan memori puncak saat inferensi
+& Megabytes (MB) \\ \hline
+
+\textbf{Kriteria Keberhasilan}
+& Akurasi
+& MSE pada validation set
+& $<$ 0.01 (prediksi mendekati ground truth AHP) \\ \cline{2-4}
+& Efisiensi
+& Waktu inferensi
+& $\leq$ 50\% dari waktu Dijkstra pada topologi 27 nodes \\ \cline{2-4}
+& Adaptabilitas
+& Rekomendasi valid pada link failure
+& $\geq$ 85\% kasus tanpa re-training \\ \hline
+
+\textbf{Penyajian Hasil}
+& Tabel Perbandingan Performa
+& Weighted Dijkstra vs GAT-AHP
+& Inference Time (ms), MSE, Memory Usage (MB), Path Validity Rate (\%) \\ \cline{2-4}
+& Grafik Perbandingan
+& Visualisasi komparatif
+& Bar chart waktu inferensi, hasil skenario link failure dan dynamic load \\
+\end{longtable}
+
+\subsubsection{C. Desain Antarmuka Sistem}
 Antarmuka pengguna (Presentation Layer) dirancang untuk memberikan visibilitas menyeluruh kepada administrator jaringan. Fokus utama desain UI/UX meliputi:
 
 \begin{enumerate}[label=\alph*.]
@@ -573,47 +685,4 @@ Antarmuka pengguna (Presentation Layer) dirancang untuk memberikan visibilitas m
         \caption{Visualisasi Highlighting Jalur Rekomendasi}
         \label{fig:ui_path}
     \end{figure}
-\end{enumerate}
-
-\subsubsection{C. PDM (Physical Data Model)}
-Perancangan basis data diimplementasikan menggunakan sistem manajemen basis data relasional (RDBMS) yang mendukung integritas referensial dan skalabilitas. Skema ini dirancang untuk memisahkan data inventaris jaringan yang bersifat statis dengan data telemetri (\textit{time-series}) yang bersifat dinamis. Struktur lengkap tabel dan relasi antar entitas ditunjukkan pada Gambar \ref{fig:erd_diagram}.
-
-\begin{figure}[H]
-    \centering
-    \includegraphics[width=0.8\textwidth]{images/watch_erd.png}
-    \caption{Diagram Physical Data Mode}
-    \label{fig:erd_diagram}
-\end{figure}
-
-Struktur basis data terdiri dari tiga kelompok entitas utama, yaitu manajemen topologi, penyimpanan histori data, dan manajemen logis jaringan. Berikut adalah deskripsi rinci dari entitas-entitas tersebut:
-
-\paragraph{1. Entitas Manajemen Topologi Fisik}
-Kelompok tabel ini merepresentasikan infrastruktur fisik jaringan dan konektivitasnya:
-\begin{enumerate}[label=\alph*.]
-    \item \textbf{nodes:} Tabel ini merupakan entitas induk yang menyimpan data perangkat jaringan. Atribut kunci meliputi lokasi geografis (\texttt{lat, lng}) untuk visualisasi peta, \texttt{ipMgmt} untuk akses SNMP, serta status operasional perangkat terkini. Identifikasi unik menggunakan format \textit{nanoid}.
-    \item \textbf{interfaces:} Menyimpan detail antarmuka fisik dari setiap \textit{node}. Tabel ini memiliki relasi \textit{one-to-many} dengan tabel \textbf{nodes} dan menerapkan aturan \textit{cascade delete}. Data yang disimpan meliputi kapasitas \textit{bandwidth} (\texttt{ifSpeed}), level sinyal optik (\texttt{opticalTx/Rx}), dan kalkulasi trafik rata-rata per jam.
-    \item \textbf{connections:} Tabel ini memetakan hubungan fisik antar perangkat. Relasi dibentuk dengan menghubungkan sepasang perangkat (\texttt{deviceA}, \texttt{deviceB}) melalui antarmuka spesifik (\texttt{interfaceA}, \texttt{interfaceB}). Tabel ini juga menyimpan jalur logis yang melewati titik perantara (\textit{waypoints}) dalam format JSON.
-    \item \textbf{waypoints:} Merepresentasikan titik pasif dalam jaringan, seperti ODP (\textit{Optical Distribution Point}) atau titik penyambungan (\textit{joint closure}), yang digunakan untuk menggambar jalur kabel pada peta.
-\end{enumerate}
-
-\paragraph{2. Entitas Monitoring dan Histori (Time-Series)}
-Untuk keperluan analisis tren dan audit, sistem memisahkan data historis dari data operasional:
-\begin{enumerate}[label=\alph*.]
-    \item \textbf{trafficHistory \& nodeResourceHistory:} Kedua tabel ini menyimpan rekam jejak performa jaringan dari waktu ke waktu. \textbf{trafficHistory} mencatat trafik masuk/keluar pada antarmuka, sedangkan \textbf{nodeResourceHistory} mencatat penggunaan CPU dan RAM perangkat. Tabel ini diindeks berdasarkan waktu (\textit{timestamp}) untuk mempercepat proses \textit{query} analitik.
-    \item \textbf{nodeChangeLogs \& interfaceChangeLogs:} Berfungsi sebagai tabel audit untuk melacak perubahan status (misalnya: dari \textit{Up} ke \textit{Down}) atau fluktuasi sinyal optik yang signifikan. Setiap perubahan dicatat beserta tipe perubahannya (\texttt{changeType}) untuk keperluan \textit{troubleshooting}.
-\end{enumerate}
-
-\paragraph{3. Entitas Manajemen Logis (VLAN dan Pengguna)}
-Kelompok ini menangani konfigurasi logis dan akses sistem:
-\begin{enumerate}[label=\alph*.]
-    \item \textbf{vlans \& vlanInterfaces:} Tabel \textbf{vlans} mendefinisikan ID dan nama VLAN global. Tabel asosiasi \textbf{vlanInterfaces} memetakan hubungan \textit{many-to-many} antara VLAN, \textit{nodes}, dan \textit{interfaces}, mencatat apakah VLAN tersebut berstatus \textit{tagged} atau \textit{untagged} pada antarmuka tertentu.
-    \item \textbf{users:} Tabel otentikasi yang menyimpan kredensial administrator untuk akses ke dasbor sistem.
-\end{enumerate}
-
-\paragraph{4. Integritas Relasi Antar Entitas}
-Hubungan antar tabel dirancang untuk menjaga konsistensi data topologi:
-\begin{enumerate}[label=\alph*.]
-    \item \textbf{Relasi Nodes - Interfaces:} Menggunakan relasi \textit{One-to-Many} dimana satu perangkat memiliki banyak antarmuka. Jika \textit{node} dihapus, seluruh data antarmuka dan historinya akan terhapus otomatis (\textit{cascade delete}).
-    \item \textbf{Relasi Koneksi:} Tabel \textbf{connections} memiliki empat \textit{Foreign Key} sekaligus untuk memastikan validitas koneksi, yaitu ke \texttt{deviceA}, \texttt{interfaceA}, \texttt{deviceB}, dan \texttt{interfaceB}.
-    \item \textbf{Constraint Unik:} Untuk mencegah duplikasi data, diterapkan batasan unik komposit (misalnya: \texttt{nodeId + ifIndex} pada tabel \textit{interfaces} dan \texttt{number} pada tabel \textit{vlans}).
 \end{enumerate}

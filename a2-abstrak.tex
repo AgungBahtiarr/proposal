@@ -1,7 +1,6 @@
 %==================================================================
-% Ini adalah abstrak dalam bahasa indonesia 
+% Ini adalah abstrak dalam bahasa indonesia
 %==================================================================
-
 %% DILARANG EDIT BAGIAN INI
 \clearpage
 \phantomsection
@@ -9,9 +8,7 @@
 \begin{center}
     \textbf{\large{\judulid}}
 \end{center}
-
 \vspace{0.5cm}
-
 \noindent
 \begin{tabular}{@{}ll}
     Nama       & : \penulis \\
@@ -21,24 +18,17 @@
                       $\bullet$ \pembimbingdua
                    \end{tabular}
 \end{tabular}
-
 \vspace{1cm}
-
 \begin{center}
     \textbf{ABSTRAK}
 \end{center}
-
 \vspace{0.5cm}
 %% DILARANG EDIT BAGIAN INI
-
 %% edit bagian ini
-Abstrak adalah sebuah ringkasan singkat yang menjelaskan secara umum tentang isi dari laporan tugas akhir. Abstrak ditulis dalam tiga (3) paragraf yang berisi beberapa kalimat yang menyatakan tujuan, metode, hasil, dan kesimpulan dari laporan tugas akhir. Paragraf pertama berisi latar belakang dan tujuan tugas akhir. Paragraf kedua berisi metode dan pembahasannya. Paragraf ketiga berisi hasil dan simpulan dari tugas akhir yang dikerjakan.
+PT Lare Osing Ndo sebagai Internet Service Provider menghadapi tantangan dalam optimasi traffic engineering pada jaringan Layer 2 dengan teknologi VLAN. Strategi manual VLAN steering yang diterapkan untuk memaksimalkan kapasitas link redundan menciptakan beban berat pada administrator jaringan, terutama dalam menentukan jalur optimal secara presisi di tengah kompleksitas topologi dan variabilitas beban trafik yang dinamis. Penelitian ini bertujuan mengembangkan sistem rekomendasi jalur optimal menggunakan integrasi Graph Attention Network (GAT) dan Analytic Hierarchy Process (AHP) untuk meningkatkan efisiensi traffic engineering dan membantu administrator mencapai keseimbangan beban yang lebih baik.
 
-Abstrak harus menjelaskan secara jelas dan singkat apa yang dibahas dalam laporan tugas akhir, mengapa penelitian ini penting dan apa yang ditemukan dari penelitian tersebut. Abstrak harus ditulis dengan bahasa yang mudah dipahami dan harus mencakup informasi penting yang dibahas dalam laporan tugas akhir. 
+Metode penelitian menggunakan pendekatan hybrid yang mengintegrasikan GAT dengan pembobotan AHP. AHP digunakan untuk menentukan bobot prioritas fitur jaringan berdasarkan penilaian pakar, yang kemudian dijadikan standar pelabelan data untuk pelatihan model GAT. Sistem mengevaluasi kualitas jalur berdasarkan kriteria tingkat node (CPU, RAM, beban trafik, utilisasi) dan tingkat edge (kualitas link optik, error rate, packet loss, bandwidth utilization, interface speed, distance, dan status). Data dikumpulkan melalui protokol SNMP dengan interval polling 1 menit dari 27 perangkat aktif. Model GAT dirancang dengan 3 layer untuk mempelajari representasi fitur dan mekanisme multi-head attention untuk menangkap pola kompleks dalam topologi jaringan. Evaluasi dilakukan menggunakan Mean Squared Error (MSE) dengan perbandingan terhadap algoritma konvensional seperti Dijkstra.
 
-Abstrak harus mengandung kata-kata yang relevan dengan laporan tugas akhir dan ditulis dengan bahasa yang formal dan akademik. Abstrak merupakan bagian penting dari sebuah laporan tugas akhir karena merupakan bagian yang pertama kali dibaca oleh pembaca dan harus dapat memberikan gambaran yang jelas tentang isi dari laporan tugas akhir. Oleh karena itu, abstrak harus ditulis dengan baik dan sebaik mungkin agar dapat memberikan gambaran yang jelas tentang laporan tugas akhir yang ditulis. Panjang abstrak sebaiknya dicukupkan dalam satu halaman, termasuk kata kunci. Tiga kata kunci dipandang cukup, yang masing-masingnya memuat paduan kata utama, yang dapat merepresentasikan isi Abstrak.\\[0.6cm]
+Sistem yang dikembangkan, bernama "Laros Watch", diimplementasikan menggunakan arsitektur microservices dengan backend Bun/Hono, AI engine FastAPI/PyTorch, dan frontend SvelteKit dengan visualisasi topologi real-time. Integrasi AHP-GAT diharapkan dapat memberikan rekomendasi jalur yang tidak hanya optimal secara matematis tetapi juga valid menurut standar operasional pakar jaringan. Penelitian ini berkontribusi dalam menghadirkan solusi berbasis kecerdasan buatan untuk optimasi traffic engineering pada jaringan Layer 2 skala ISP lokal, menjembatani kesenjangan antara kalkulasi matematis AI dengan preferensi kebijakan manajemen jaringan yang bersifat multikriteria.\\[0.6cm]
 %% edit sampai sini
-
-%% DILARANG EDIT BAGIAN INI
-\noindent Kata kunci : Konsep Abstrak, Komponen Abstrak, Kata Kunci.
-%% DILARANG EDIT BAGIAN INI
+\noindent Kata kunci : Graph Attention Network, Analytic Hierarchy Process, Traffic Engineering.
